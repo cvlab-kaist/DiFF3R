@@ -6,6 +6,9 @@
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta charset="utf-8">
 <title>DiFF3R</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -122,6 +125,8 @@ nav.top ul a:hover { color: var(--ink); }
 .hero h1.title { font-size: clamp(1.2rem, 2.9vw, 1.95rem); font-weight: 600; max-width: none; line-height: 1.3; }
 @media (min-width: 720px) { .hero h1.title .l2 { display: block; } }
 .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; max-width: 860px; font-size: 1rem; }
+.authors a { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); transition: color .15s, border-color .15s; }
+.authors a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .authors sup, .affils sup { color: var(--accent); font-weight: 600; margin-left: 1px; }
 .affils { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; color: var(--muted); font-size: 0.93rem; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
@@ -539,14 +544,13 @@ footer { padding-block: 28px 44px; border-top: 1px solid var(--line); color: var
   </div>
   <h1 class="title">Distractor-Free Feed-Forward 3D Reconstruction <span class="l2">via Cross-View Feature Completion</span></h1>
   <div class="authors">
-    <span>Yeji Choi<sup>1,3</sup></span><span>Paul Hyunbin Cho<sup>1</sup></span><span>Claire Kim<sup>1</sup></span><span>Jaewon Min<sup>1</sup></span>
-    <span>Jin Hyeon Kim<sup>1</sup></span><span>Jihye Park<sup>2</sup></span><span>Hyunhee Park<sup>2</sup></span><span>Park Min Kyu<sup>2</sup></span>
-    <span>Hyungju Chun<sup>2</sup></span><span>Jeany Son<sup>3</sup></span><span>Seungryong Kim<sup>1</sup></span>
+    <span><a href="https://yejich.github.io/" target="_blank" rel="noopener">Yeji Choi</a><sup>1,3</sup></span><span>Paul Hyunbin Cho<sup>1</sup></span><span>Claire Kim<sup>1</sup></span><span><a href="https://min-jaewon.github.io/" target="_blank" rel="noopener">Jaewon Min</a><sup>1</sup></span>
+    <span><a href="https://jinlovespho.github.io/" target="_blank" rel="noopener">Jin Hyeon Kim</a><sup>1</sup></span><span>Jihye Park<sup>2</sup></span><span>Hyunhee Park<sup>2</sup></span><span>Park Min Kyu<sup>2</sup></span>
+    <span>Hyungju Chun<sup>2</sup></span><span><a href="https://jeanyson.github.io/" target="_blank" rel="noopener">Jeany Son</a><sup>3</sup></span><span><a href="https://cvlab.kaist.ac.kr/" target="_blank" rel="noopener">Seungryong Kim</a><sup>1</sup></span>
   </div>
   <div class="affils"><span><sup>1</sup>KAIST</span><span><sup>2</sup>Samsung</span><span><sup>3</sup>POSTECH</span></div>
   <div class="links">
     <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5"/></svg>Paper <small>soon</small></span>
-    <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8v2H8zm0 4h8v2H8z"/></svg>arXiv <small>soon</small></span>
     <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code <small>soon</small></span>
     <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.4 0 8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3V6c0-1.7 3.6-3 8-3zm0 2C8 5 6 6.1 6 6.5S8 8 12 8s6-1.1 6-1.5S16 5 12 5z"/></svg>Distract3D <small>soon</small></span>
     <a class="btn" href="#viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.7 8 12 11.7 5.3 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9V13l6-3.3v6.6z"/></svg>Interactive 3D</a>
@@ -828,14 +832,14 @@ footer { padding-block: 28px 44px; border-top: 1px solid var(--line); color: var
   <div class="col" style="display:grid; gap:14px;">
     <span class="eyebrow">Citation</span>
     <h2>BibTeX</h2>
-<pre class="bib" id="bib">@article{choi2027diff3r,
+<pre class="bib" id="bib">@article{choi2026diff3r,
   title   = {DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction
              via Cross-View Feature Completion},
   author  = {Choi, Yeji and Cho, Paul Hyunbin and Kim, Claire and Min, Jaewon
              and Kim, Jin Hyeon and Park, Jihye and Park, Hyunhee and Park, Min Kyu
              and Chun, Hyungju and Son, Jeany and Kim, Seungryong},
   journal = {arXiv preprint},
-  year    = {2027}
+  year    = {2026}
 }</pre>
     <button class="copy" id="copyBib">Copy BibTeX</button>
   </div>

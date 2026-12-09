@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 40 40"><svg x="0" y="2" width="32" height="34" viewBox="0 0 32 34"><polygon style="fill:#24508f" points="2,10 16,18 16,32 2,24"/>
+      <polygon style="fill:#173a6c" points="16,18 30,10 30,24 16,32"/>
+      <polygon style="fill:#cfdcf0" points="2,10 16,2 30,10 16,18"/>
+      <polygon style="fill:#24508f" points="2.98,10 6.67,7.89 10.35,10 6.67,12.11"/>
+      <polygon style="fill:#24508f" points="7.65,12.67 11.33,10.56 15.02,12.67 11.33,14.77"/>
+      <polygon style="fill:#24508f" points="12.31,15.33 16,13.23 19.69,15.33 16,17.44"/>
+      <polygon style="fill:#24508f" points="7.65,7.33 11.33,5.23 15.02,7.33 11.33,9.44"/>
+      <polygon style="fill:#7fb0f0;stroke:none;stroke-width:0.7;stroke-dasharray:1.1 0.75" points="12.31,10 16,7.89 19.69,10 16,12.11"/>
+      <polygon style="fill:#24508f" points="16.98,12.67 20.67,10.56 24.35,12.67 20.67,14.77"/>
+      <polygon style="fill:#24508f" points="12.31,4.67 16,2.56 19.69,4.67 16,6.77"/>
+      <polygon style="fill:#24508f" points="16.98,7.33 20.67,5.23 24.35,7.33 20.67,9.44"/>
+      <polygon style="fill:#24508f" points="21.65,10 25.33,7.89 29.02,10 25.33,12.11"/></svg><g class="wand"><line x1="38.6" y1="1.6" x2="21.6" y2="12.6" style="stroke:#ffffff;stroke-width:4.4;stroke-linecap:round"/><line x1="38.6" y1="1.6" x2="21.6" y2="12.6" style="stroke:#131b27;stroke-width:2.5;stroke-linecap:round"/><line x1="24.4" y1="10.8" x2="21.6" y2="12.6" style="stroke:#f4b81c;stroke-width:2.5;stroke-linecap:round"/></g>
+      <g class="spark" style="fill:#f4b81c"><path d="M18.2,1.1000000000000005Q18.2,4.4 21.5,4.4Q18.2,4.4 18.2,7.7Q18.2,4.4 14.899999999999999,4.4Q18.2,4.4 18.2,1.1000000000000005Z"/><path d="M29.5,13.5Q29.5,15.6 31.6,15.6Q29.5,15.6 29.5,17.7Q29.5,15.6 27.4,15.6Q29.5,15.6 29.5,13.5Z"/><path d="M34.6,8.0Q34.6,9.4 36.0,9.4Q34.6,9.4 34.6,10.8Q34.6,9.4 33.2,9.4Q34.6,9.4 34.6,8.0Z"/></g></svg>
