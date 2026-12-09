@@ -849,8 +849,8 @@ footer { padding-block: 28px 44px; border-top: 1px solid var(--line); color: var
 
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
 } }
 </script>
 
@@ -992,6 +992,13 @@ footer { padding-block: 28px 44px; border-top: 1px solid var(--line); color: var
 })();
 </script>
 
+<script>
+  // Startup watchdog: if the viewer module has not started loading a scene after 20 s, say so instead of spinning forever.
+  setTimeout(() => {
+    const t = document.getElementById("overlayText");
+    if (t && t.textContent === "Loading point clouds…") t.innerHTML = 'Taking longer than expected. <a href="" onclick="location.reload();return false">Reload the page</a>';
+  }, 20000);
+</script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
