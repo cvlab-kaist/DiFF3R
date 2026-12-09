@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<meta charset="utf-8">
+<title>DiFF3R</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky nav, centered hero, interactive viewer as hero media (1120px), reading column 780px, figures 1120px. */
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --plate: #ffffff;
+  --viewer-bg: #ffffff;
+  --ink: #131b27;
+  --muted: #586477;
+  --line: #dce2eb;
+  --accent: #24508f;
+  --accent-deep: #173a6c;
+  --accent-top: #cfdcf0;
+  --accent-soft: #e6edf8;
+  --distractor: #c8102e;
+  --da3: #7b8595;
+  --best: #a4c2e4;
+  --second: #deeaf7;
+  --font-display: "Google Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Google Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --col: 780px;
+  --wide: 1120px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d1117; --surface: #141b25; --viewer-bg: #0a0e14; --ink: #e6ebf2; --muted: #9aa6b7; --line: #253041;
+    --accent: #86ade8; --accent-deep: #4f78b8; --accent-top: #2a3d5c; --accent-soft: #1a2638; --distractor: #ff5c6c; --da3: #8c96a6;
+    --best: #2c4d7a; --second: #1c2d45;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d1117; --surface: #141b25; --viewer-bg: #0a0e14; --ink: #e6ebf2; --muted: #9aa6b7; --line: #253041;
+  --accent: #86ade8; --accent-deep: #4f78b8; --accent-top: #2a3d5c; --accent-soft: #1a2638; --distractor: #ff5c6c; --da3: #8c96a6;
+  --best: #2c4d7a; --second: #1c2d45;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.col > *, .wide > *, section > *, figure > *, .two > *, .tables > * > * { min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 17.5px/1.65 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+.pad { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.15rem); font-weight: 600; }
+h3 { font-size: 1.36rem; font-weight: 600; }
+.step h3 { font-size: 1.16rem; }
+p { margin: 0; }
+.col { max-width: var(--col); margin-inline: auto; width: 100%; }
+.wide { max-width: var(--wide); margin-inline: auto; width: 100%; }
+.eyebrow { font: 600 0.98rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.small { font-size: 0.95rem; }
+
+/* ---------- Icons ---------- */
+.mark { display: inline-block; flex: none; }
+.mark { --c-lf: var(--accent); --c-rf: var(--accent-deep); --c-tf: var(--accent-top); --c-tk: var(--accent); --c-tc: var(--accent); }
+.mark.da3, .mark.vgtw { --c-lf: #8d96a4; --c-rf: #6c7584; --c-tf: #dfe3e9; --c-tk: #8d96a4; --c-tc: url(#hatch); }
+.mark.vgtw { --c-tc: #ffffff; --c-ts: #8a5cd0; }
+.mark.ours { --c-wd: var(--ink); --c-wh: var(--surface); --c-tc: #7fb0f0; }
+.seg .mark.ours { width: 19px; height: 17px; } .vlabel .mark.ours { width: 21px; height: 19px; } .cmp .mark.ours { width: 18px; height: 16px; }
+.hero-mark .wand { transform-origin: 38.6px 1.6px; animation: wandTap 1.3s .2s cubic-bezier(.3,1.4,.5,1) both; }
+.hero-mark .spark path { transform-box: fill-box; transform-origin: center; animation: spark 1.6s 1.1s ease-out both; }
+.hero-mark .spark path:nth-child(2) { animation-delay: 1.25s; } .hero-mark .spark path:nth-child(3) { animation-delay: 1.4s; }
+@keyframes wandTap { 0% { transform: rotate(-38deg); opacity: 0; } 40% { opacity: 1; } 65% { transform: rotate(6deg); } 100% { transform: rotate(0); } }
+@keyframes spark { 0% { transform: scale(0) rotate(-45deg); opacity: 0; } 50% { transform: scale(1.35) rotate(0); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@property --c-anim { syntax: "<color>"; inherits: true; initial-value: #24508f; }
+.mark.hero-mark { --c-tc: var(--c-anim); animation: fillToken 1.6s 0.5s ease both; }
+@keyframes fillToken { 0%, 45% { --c-anim: var(--distractor); } 100% { --c-anim: #7fb0f0; } }
+
+/* ---------- Nav ---------- */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+nav.top .in { display: flex; align-items: center; gap: 20px; height: 52px; }
+nav.top .brand { display: flex; align-items: center; gap: 8px; font: 700 1rem var(--font-display); color: var(--ink); text-decoration: none; }
+nav.top .brand b { color: var(--accent); font-weight: 700; }
+nav.top ul { display: flex; gap: 18px; list-style: none; margin: 0 0 0 auto; padding: 0; overflow-x: auto; scrollbar-width: none; }
+nav.top ul a { color: var(--muted); text-decoration: none; font-size: 0.88rem; white-space: nowrap; }
+nav.top ul a:hover { color: var(--ink); }
+@media (max-width: 720px) { nav.top ul { display: none; } }
+
+
+/* ---------- Section progress (left rail) ---------- */
+.rail { position: fixed; left: 26px; top: 50%; transform: translateY(-50%); z-index: 15; display: none; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; position: relative; }
+.rail ol::before, .rail .fill { content: ""; position: absolute; left: 5px; top: 6px; width: 2px; background: var(--line); bottom: 4px; }
+.rail .fill { background: var(--accent); bottom: auto; height: 0; transition: height .15s linear; }
+.rail a { position: relative; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--muted); font: 500 0.98rem/1 var(--font-body); gap: 12px; }
+.rail a i { width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); flex: none; transition: transform .2s, background .2s, border-color .2s; }
+.rail a span { opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .2s; white-space: nowrap; background: color-mix(in srgb, var(--bg) 90%, transparent); padding: 3px 6px; border-radius: 6px; }
+.rail a.done i { background: var(--accent); border-color: var(--accent); }
+.rail a.on i { background: var(--accent); border-color: var(--accent); transform: scale(1.35); }
+.rail a.on, .rail a:hover { color: var(--ink); }
+.rail a:hover span, .rail:hover a span { opacity: 1; transform: none; }
+@media (min-width: 1280px) { .rail { display: block; } }
+@media (min-width: 1520px) { .rail a span { opacity: 1; transform: none; background: none; } }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 48px 28px; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.wordmark { display: flex; align-items: center; gap: 14px; font: 700 clamp(2.8rem, 8vw, 4.6rem)/1 var(--font-display); letter-spacing: -0.035em; }
+.wordmark .ff { color: var(--accent); }
+.wordmark .mark { width: clamp(56px, 9.5vw, 86px); height: auto; }
+.hero h1.title { font-size: clamp(1.2rem, 2.9vw, 1.95rem); font-weight: 600; max-width: none; line-height: 1.3; }
+@media (min-width: 720px) { .hero h1.title .l2 { display: block; } }
+.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; max-width: 860px; font-size: 1rem; }
+.authors sup, .affils sup { color: var(--accent); font-weight: 600; margin-left: 1px; }
+.affils { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; color: var(--muted); font-size: 0.93rem; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 500; font-size: 0.93rem; border: 1px solid var(--ink); }
+.btn svg { width: 16px; height: 16px; fill: currentColor; }
+.btn.soon { background: transparent; color: var(--muted); border: 1px dashed var(--muted); }
+.btn.soon small { font: 500 0.66rem/1 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.tldr { max-width: var(--wide); width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 16px 22px; text-align: left; font-size: 1.04rem; line-height: 1.6; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; }
+.tldr .lab { font-weight: 700; color: var(--ink); margin-right: 6px; }
+.tldr > p { margin: 0; }
+.tldr details.abs { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+.tldr summary { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; list-style: none; font: 600 0.95rem var(--font-body); color: var(--accent); user-select: none; }
+.tldr summary::-webkit-details-marker { display: none; }
+.tldr summary svg { width: 20px; height: 20px; fill: currentColor; transition: transform .2s; }
+.tldr details[open] summary svg { transform: rotate(180deg); }
+.tldr .abs-body { display: grid; gap: 10px; margin-top: 8px; font-size: 1rem; color: var(--ink); }
+.tldr .abs-body p { margin: 0; }
+.tldr .abs-body b { color: var(--ink); font-weight: 700; }
+.tldr b { color: var(--accent); font-weight: 600; }
+.tldr .d { color: var(--distractor); font-weight: 600; }
+
+/* ---------- Viewer ---------- */
+.viewer { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 12px 40px -24px rgba(20, 40, 80, 0.35); }
+.vbar { display: flex; align-items: center; gap: 12px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.vbar .scene-name { font: 600 1rem var(--font-display); }
+.vbar .scene-meta { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; margin-left: auto; background: var(--bg); }
+.seg button { border: 0; background: none; color: var(--muted); padding: 5px 12px; border-radius: 999px; font: 500 0.84rem var(--font-body); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.seg .mark { width: 16px; height: 17px; }
+.seg + .seg { margin-left: 0; }
+.seglab { align-self: center; padding: 0 4px 0 10px; font: 500 0.72rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.stage { position: relative; aspect-ratio: 16 / 9; background: var(--viewer-bg); touch-action: none; user-select: none; }
+@media (max-width: 640px) { .stage { aspect-ratio: 4 / 3.4; } .hint { display: none; } .vtools label { display: none; } .seg { margin-left: 0; } }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+.stage canvas:active { cursor: grabbing; }
+.vlabel { position: absolute; top: 12px; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 8px; border-radius: 999px; font: 600 0.84rem var(--font-body); background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); pointer-events: none; transition: opacity 0.2s; }
+.vlabel .mark { width: 18px; height: 19px; }
+.vlabel.l { left: 12px; } .vlabel.r { right: 12px; color: var(--accent); }
+.divider { position: absolute; top: 0; bottom: 0; width: 0; left: 50%; pointer-events: none; }
+.divider.n::before { background: var(--da3); }
+.divider.n button { border-color: var(--da3); color: var(--da3); }
+.vlabel.m { transform: translateX(-50%); color: #6b4bb0; }
+.vlabel.m.narrow { opacity: 0 !important; }
+@media (max-width: 640px) { .vlabel { font-size: 0.74rem; padding: 3px 8px 3px 6px; gap: 5px; top: 8px; } .vlabel.l { left: 8px; } .vlabel.r { right: 8px; } .vlabel .o { display: none; } .vlabel .mark { width: 14px; height: 15px; } .vlabel .mark.ours { width: 16px; height: 15px; } }
+.divider::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--accent); opacity: 0.9; }
+.divider button { pointer-events: auto; position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); background: var(--surface); color: var(--accent); cursor: ew-resize; display: grid; place-items: center; padding: 0; touch-action: none; }
+.divider button svg { width: 18px; height: 18px; fill: currentColor; }
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--muted); font: 500 0.88rem var(--font-mono); }
+.overlay span { background: var(--surface); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; }
+.hint { position: absolute; left: 12px; bottom: 10px; font-size: 0.78rem; color: var(--muted); background: color-mix(in srgb, var(--viewer-bg) 80%, transparent); padding: 3px 8px; border-radius: 6px; pointer-events: none; }
+.vtools { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.vtools button, .vtools label { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; height: 32px; padding: 0 10px; font: 500 0.8rem var(--font-body); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.vtools input[type=range] { width: 80px; accent-color: var(--accent); }
+.inputs { display: grid; grid-template-columns: auto repeat(10, minmax(0, 1fr)); gap: 6px; padding: 12px 16px; border-top: 1px solid var(--line); align-items: center; }
+.inputs .lab { font: 500 0.72rem/1.25 var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding-right: 6px; }
+.inputs .lab b { display: block; color: var(--distractor); font-weight: 500; }
+.inputs figure { margin: 0; position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg); }
+.inputs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.inputs figure.dis::after { content: ""; position: absolute; inset: 0; border: 2px dashed var(--distractor); border-radius: 6px; }
+@media (max-width: 640px) { .inputs { grid-template-columns: repeat(5, minmax(0, 1fr)); } .inputs .lab { grid-column: 1 / -1; } }
+.scenes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.scenes .grp { padding: 12px 16px 14px; display: grid; gap: 8px; align-content: start; }
+.scenes .grp + .grp { border-left: 1px solid var(--line); }
+.scenes .gt { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.scenes .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sc { border: 0; padding: 0; background: none; cursor: pointer; display: grid; gap: 4px; text-align: left; color: var(--muted); font: 500 0.78rem var(--font-body); }
+.sc img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 2px solid transparent; display: block; }
+.sc[aria-pressed="true"] { color: var(--ink); }
+.sc[aria-pressed="true"] img { border-color: var(--accent); }
+.sc span { display: flex; justify-content: space-between; gap: 4px; white-space: nowrap; }
+.sc em { font-style: normal; font-family: var(--font-mono); font-size: 0.7rem; color: var(--distractor); }
+.ascenes { grid-template-columns: 1fr; }
+.ascenes .row { grid-template-columns: repeat(3, minmax(0, 150px)); }
+@media (max-width: 860px) { .scenes { grid-template-columns: 1fr; } .scenes .grp + .grp { border-left: 0; border-top: 1px solid var(--line); } }
+.vnote { font-size: 0.88rem; color: var(--muted); padding: 10px 16px 12px; border-top: 1px solid var(--line); }
+
+/* ---------- Fig. 1 animation ---------- */
+.t1wrap { position: relative; }
+.ov { position: relative; aspect-ratio: 2000 / 593; overflow: hidden; container-type: inline-size; }
+.ov img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; }
+.ov .leg { clip-path: inset(87% 0 0 0); }
+.ov .e { opacity: 0; clip-path: inset(var(--t) var(--r) var(--b) var(--l)); transform-origin: var(--o); }
+.ov .e.in { opacity: 1; }
+.ov .e.fly, .ov .e.flash, .ov .e.fly.in, .ov .e.flash.in { opacity: 0; }
+.ov.run .e.in.up { animation: eUp .55s cubic-bezier(.2,.8,.2,1) both; }
+.ov.run .e.in.fade { animation: eFade .5s ease both; }
+.ov.run .e.in.pop { animation: ePop .38s cubic-bezier(.3,1.5,.5,1) both; }
+.ov.run .e.in.pop2 { animation: ePop2 .6s cubic-bezier(.3,1.3,.5,1) both; }
+.ov.run .e.in.wipe { animation: eWipe .4s ease-out both; }
+.ov.run .e.in.wipe.slow { animation-duration: 1.3s; animation-timing-function: cubic-bezier(.45,.1,.3,1); }
+.ov.run .e.in.wipel { animation: eWipeL .4s ease-out both; }
+.ov.run .e.in.wipedown { animation: eWipeD .6s ease-out both; }
+.ov.run .e.in.fly { animation: eFly .65s cubic-bezier(.5,0,.75,.4) forwards; }
+.ov.run .e.in.flash { animation: eFlash 1.1s ease forwards; }
+@keyframes eUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes eFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ePop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+@keyframes ePop2 { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes eWipe { from { clip-path: inset(var(--t) calc(100% - var(--l)) var(--b) var(--l)); } to { clip-path: inset(var(--t) var(--r) var(--b) var(--l)); } }
+@keyframes eWipeL { from { clip-path: inset(var(--t) var(--r) var(--b) calc(100% - var(--r))); } to { clip-path: inset(var(--t) var(--r) var(--b) var(--l)); } }
+@keyframes eWipeD { from { clip-path: inset(var(--t) var(--r) calc(100% - var(--t)) var(--l)); } to { clip-path: inset(var(--t) var(--r) var(--b) var(--l)); } }
+@keyframes eFly { 0% { opacity: .95; transform: none; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(var(--s)); } }
+@keyframes eFlash { 0% { opacity: 1; } 45% { opacity: 1; } 100% { opacity: 0; } }
+.ovwrap { position: relative; }
+.ovwrap:hover .replay, .ovwrap.done .replay { opacity: 1; }
+.ovsteps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: none; }
+.ovsteps li { display: flex; }
+.ovsteps button { flex: 1; display: grid; gap: 3px; align-content: start; text-align: left; padding: 8px 12px 9px; border: 0; border-top: 3px solid var(--line); background: none; color: var(--muted); font: 400 0.9rem/1.45 var(--font-body); cursor: pointer; transition: color .25s, border-color .25s; }
+.ovsteps button b { font: 600 0.98rem var(--font-body); color: var(--muted); transition: color .25s; }
+.ovsteps button.seen { border-top-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.ovsteps button.on { border-top-color: var(--accent); color: var(--ink); }
+.ovsteps button.on b, .ovsteps button.seen b { color: var(--accent); }
+@media (max-width: 720px) { .ovsteps { grid-template-columns: 1fr 1fr; row-gap: 8px; } }
+.t1 { position: relative; aspect-ratio: 3000 / 1375; }
+.t1 .p { position: absolute; display: block; opacity: 0; transform: translateY(-12px); transition: opacity .55s ease, transform .7s cubic-bezier(.2,.8,.2,1), clip-path 1.1s cubic-bezier(.3,.7,.2,1); transition-delay: var(--d); }
+.t1 .fun { transform: scaleY(0); transform-origin: 50% 0; }
+.t1 .fl { transform: translateX(-24px); }
+.t1 .fr { transform: translateX(24px); }
+.t1 .ours { transform: scale(.94); clip-path: circle(0% at 50% 55%); opacity: 1; }
+.t1.reset .p { transition: none !important; }
+.t1.play .p { opacity: 1; transform: none; }
+.t1.play .ours { clip-path: circle(80% at 50% 55%); }
+.t1 .ring { position: absolute; border-radius: 3px; pointer-events: none; opacity: 0; }
+.t1.play .ring { animation: ring 1.1s ease-out var(--d) 2; }
+@keyframes ring { 0% { opacity: 0; box-shadow: 0 0 0 0 rgba(200,16,46,.0); } 30% { opacity: 1; box-shadow: 0 0 0 3px rgba(200,16,46,.75), 0 0 22px 4px rgba(200,16,46,.45); } 100% { opacity: 0; box-shadow: 0 0 0 10px rgba(200,16,46,0); } }
+.replay { position: absolute; right: 10px; bottom: 10px; display: inline-flex; gap: 6px; align-items: center; padding: 5px 11px; border-radius: 999px; border: 1px solid #dce2eb; background: rgba(255,255,255,.92); color: #586477; font: 500 0.78rem var(--font-body); cursor: pointer; opacity: 0; transition: opacity .2s; }
+.replay svg { width: 14px; height: 14px; fill: currentColor; }
+.t1wrap:hover .replay, .replay:focus-visible, .t1wrap.done .replay { opacity: 1; }
+.t1 { container-type: inline-size; }
+.t1 .side { opacity: 0; }
+.t1.play .side.fl { animation: sideInL .6s cubic-bezier(.2,.8,.2,1) var(--d) both, sideAct .5s ease var(--a) forwards; }
+.t1.play .side.fr { animation: sideInR .6s cubic-bezier(.2,.8,.2,1) var(--d) both, sideAct .5s ease var(--a) forwards; }
+@keyframes sideInL { from { opacity: 0; transform: translateX(-24px); } to { opacity: .35; transform: none; } }
+@keyframes sideInR { from { opacity: 0; transform: translateX(24px); } to { opacity: .35; transform: none; } }
+@keyframes sideAct { from { opacity: .35; } to { opacity: 1; } }
+.t1 .ctr { position: absolute; left: 29.833%; top: 32%; width: 40.5%; height: 68%; }
+.t1 .ctr img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.t1.play .ctr .c1 { animation: fadeIn .6s ease 2.7s both, fadeOut .9s ease 4.9s forwards; }
+.t1.play .ctr .c2 { animation: fadeIn .9s ease 4.9s both; }
+.t1.play .ctr .c3 { opacity: 1; clip-path: inset(0 100% 0 0); animation: wipe 1.6s cubic-bezier(.45,.1,.3,1) 7.1s forwards; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.t1 .wbar { position: absolute; top: 40%; height: 54%; left: 31%; width: 0.5%; border-radius: 99px; background: linear-gradient(#fff, #9cc3ff 40%, #4f78b8); box-shadow: 0 0 1.6cqw .5cqw rgba(127,176,240,.9); opacity: 0; pointer-events: none; }
+.t1.play .wbar { animation: wbar 1.6s cubic-bezier(.45,.1,.3,1) 7.1s forwards; }
+@keyframes wbar { 0% { opacity: 0; left: 30.5%; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; left: 69.5%; } }
+.t1 .hl { position: absolute; border-radius: 40%; pointer-events: none; opacity: 0; border: .22cqw dashed var(--c); }
+.t1.play .hl { animation: hl 1.1s ease-out var(--a) 3 forwards; }
+.t1 .hl.keep { --c: #f0962a; } .t1 .hl.hole { --c: #8a5cd0; } .t1 .hl.fill { --c: #4f8fe8; border-radius: 30%; }
+@keyframes hl { 0% { opacity: 0; box-shadow: 0 0 0 0 transparent; } 30% { opacity: 1; box-shadow: 0 0 0 .3cqw var(--c), 0 0 2.4cqw .6cqw var(--c); } 100% { opacity: 0; box-shadow: 0 0 0 1.2cqw transparent; } }
+.t1 .chip { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 600 1.45cqw/1 var(--font-body); padding: .55cqw 1.1cqw; border-radius: 99px; color: #fff; background: var(--c); box-shadow: 0 .3cqw 1cqw rgba(0,0,0,.18); opacity: 0; pointer-events: none; display: inline-flex; gap: .6cqw; align-items: center; }
+.t1 .chip b { font-weight: 700; opacity: .8; }
+.t1 .chip.keep { --c: #e07e12; } .t1 .chip.hole { --c: #7a4cc4; } .t1 .chip.fill { --c: #2f63b0; }
+.t1.play .chip.k1 { animation: chipIn .4s ease 2.8s both, fadeOut .35s ease 4.75s forwards; }
+.t1.play .chip.k2 { animation: chipIn .4s ease 5.0s both, fadeOut .35s ease 6.95s forwards; }
+.t1.play .chip.k3 { animation: chipIn .4s ease 7.2s both; }
+.t1.play .chip.s1 { animation: chipIn .4s ease 2.8s both; }
+.t1.play .chip.s2 { animation: chipIn .4s ease 5.0s both; }
+@keyframes chipIn { from { opacity: 0; translate: 0 .6cqw; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .t1 .p, .t1 .ours { transition: none; opacity: 1; transform: none; clip-path: none; } .t1 .ring, .t1 .hl:not(.fill), .t1 .wbar, .t1 .chip.k1, .t1 .chip.k2 { display: none; } .t1 .hl.fill { display: none; } .t1 .side, .t1 .ctr .c3, .t1 .chip.k3, .t1 .chip.s1, .t1 .chip.s2 { animation: none !important; opacity: 1; clip-path: none; } }
+
+/* ---------- Distract3D animation ---------- */
+.dsa { display: grid; gap: 14px; }
+.dsa-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #0b0f15; border: 1px solid var(--line); isolation: isolate; }
+.dsa-zoom { position: absolute; inset: 0; transform-origin: 50% 50%; transform: scale(9); will-change: transform; }
+.dsa-atlas { position: absolute; inset: 0; background: url(ds/atlas.jpg) center / 100% 100% no-repeat; opacity: 0; transition: opacity .6s; }
+.dsa-cell { position: absolute; width: calc(100% / 24); height: calc(100% / 18); overflow: hidden; opacity: 0; transform: scale(.9); transition: opacity .45s, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d); outline: 0.06px solid rgba(255,255,255,.6); }
+.dsa-cell img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .7s ease; }
+.dsa-cell .dis, .dsa-cell .out, .dsa-cell .obj { opacity: 0; }
+.dsa-cell .obj { transform: translateY(-6%); transition: opacity .5s, transform .8s cubic-bezier(.3,1.4,.5,1); transition-delay: calc(var(--d) + .3s); }
+.dsa-cell .mask { left: auto; top: auto; right: 3%; bottom: 3%; width: 34%; height: 34%; opacity: 0; transform: translateY(20%); transition: opacity .5s, transform .5s; border: 0.04px solid #fff; }
+.dsa-hud { position: absolute; inset: 0; pointer-events: none; font: 500 clamp(0.62rem, 1.3vw, 0.8rem)/1.2 var(--font-mono); color: #fff; }
+.dsa-hud .vl { position: absolute; padding: 3px 7px; margin: 8px; border-radius: 5px; background: rgba(11,15,21,.72); opacity: 0; transition: opacity .4s; }
+.dsa-hud .chip { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(11,15,21,.84); border: 1px solid rgba(255,255,255,.22); font: 500 clamp(0.7rem, 1.5vw, 0.9rem)/1.3 var(--font-body); white-space: nowrap; opacity: 0; transition: opacity .4s; max-width: 92%; text-overflow: ellipsis; overflow: hidden; }
+.dsa-hud .count { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(8px, 2.4vw, 28px); padding: 18px 12px 14px; background: linear-gradient(transparent, rgba(8,11,16,.9) 45%); opacity: 0; transition: opacity .5s; }
+.dsa-hud .count div { display: grid; justify-items: center; }
+.dsa-hud .count b { font: 600 clamp(1.05rem, 3vw, 1.9rem)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.dsa-hud .count span { font: 400 clamp(0.62rem, 1.2vw, 0.78rem)/1.2 var(--font-body); color: #c9d3e1; }
+.dsa-hud .leg { position: absolute; right: 10px; top: 10px; display: flex; gap: 12px; padding: 5px 10px; border-radius: 6px; background: rgba(11,15,21,.78); font: 500 0.72rem var(--font-body); opacity: 0; transition: opacity .5s; }
+.dsa-hud .leg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.dsa[data-step="1"] .dsa-cell.t, .dsa[data-step="2"] .dsa-cell.t, .dsa[data-step="3"] .dsa-cell.t, .dsa[data-step="4"] .dsa-cell.s, .dsa[data-step="5"] .dsa-cell.s { opacity: 1; transform: none; }
+.dsa[data-step="2"] .dsa-cell .obj { opacity: 1; transform: none; }
+@keyframes blink { 50% { opacity: .25; } }
+.dsa[data-step="3"] .dsa-cell .dis, .dsa[data-step="5"] .dsa-cell .dis { opacity: 1; }
+.dsa[data-step="5"] .dsa-cell .mask { opacity: 0; }
+.dsa[data-step="3"] .dsa-cell .out { opacity: 1; }
+.dsa[data-step="3"] .dsa-cell .mask { opacity: 1; transform: none; transition-delay: calc(var(--d) + .5s); }
+.dsa[data-step="1"] .dsa-atlas, .dsa[data-step="2"] .dsa-atlas, .dsa[data-step="3"] .dsa-atlas, .dsa[data-step="4"] .dsa-atlas { opacity: .16; }
+.dsa[data-step="5"] .dsa-atlas { opacity: 1; }
+.dsa[data-step="5"] .dsa-zoom { transform: scale(1); transition: transform 4.2s cubic-bezier(.65,0,.35,1) .5s; }
+.dsa[data-step="5"] .dsa-cell { opacity: 0; transition: opacity .8s 1.6s; }
+.dsa[data-step="1"] .vl, .dsa[data-step="2"] .vl, .dsa[data-step="3"] .vl, .dsa[data-step="4"] .vl { opacity: 1; }
+.dsa[data-step="1"] .c1, .dsa[data-step="2"] .c2, .dsa[data-step="3"] .c3 { opacity: 1; transition-delay: .5s; }
+.dsa[data-step="5"] .count, .dsa[data-step="5"] .leg { opacity: 1; transition-delay: 2.2s; }
+.dsa-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.dsa-steps button { position: relative; overflow: hidden; text-align: left; display: grid; gap: 2px; padding: 10px 12px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; font: 400 0.8rem/1.35 var(--font-body); }
+.dsa-steps button b { color: var(--ink); font: 600 0.88rem/1.3 var(--font-display); }
+.dsa-steps button em { font: 500 0.66rem/1 var(--font-mono); font-style: normal; letter-spacing: .06em; color: var(--accent); }
+.dsa-steps button[aria-current="step"] { border-color: var(--accent); background: var(--accent-soft); }
+.dsa-steps button .bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--accent); }
+.dsa-steps button[aria-current="step"] .bar { animation: bar var(--dur, 3s) linear forwards; }
+.dsa.paused .dsa-steps button .bar { animation-play-state: paused; }
+@keyframes bar { to { width: 100%; } }
+.astage { aspect-ratio: 21 / 8; }
+.altblk { display: grid; gap: 12px; margin-top: 8px; }
+.althead { display: flex; gap: 14px; align-items: flex-start; }
+.althead .altno { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 .9rem var(--font-mono); background: var(--ink); color: var(--bg); margin-top: 2px; }
+.althead > div { display: grid; gap: 4px; }
+.alabs .vlabel { display: grid; justify-items: center; gap: 4px; padding: 6px 11px; border-radius: 12px; }
+.alabs .vlabel .nm { display: inline-flex; gap: 7px; align-items: center; }
+.alabs .need { font: 500 .7rem var(--font-mono); letter-spacing: .02em; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.need.img { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-deep); }
+.need.mask { background: color-mix(in srgb, var(--distractor) 14%, transparent); color: var(--distractor); }
+.need.pose { background: rgba(23,150,150,.15); color: #128080; }
+.need.none { background: color-mix(in srgb, var(--muted) 14%, transparent); color: var(--muted); }
+.minsets { position: absolute; display: flex; gap: 4px; align-items: flex-end; pointer-events: none; flex-wrap: wrap; }
+.minsets span { font: 500 .66rem var(--font-mono); color: var(--distractor); background: color-mix(in srgb, var(--surface) 88%, transparent); padding: 2px 6px; border-radius: 6px; width: 100%; }
+.minsets img { width: 52px; height: 35px; object-fit: cover; border-radius: 4px; border: 1.5px solid var(--distractor); display: block; }
+@media (max-width: 640px) { .minsets img { width: 34px; height: 23px; } .minsets span { display: none; } }
+.rt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 20px; align-items: center; padding: 4px 0; }
+@media (max-width: 860px) { .rt { grid-template-columns: 1fr; } }
+.rtbars { display: grid; gap: 10px; }
+.rtrow { display: grid; grid-template-columns: 112px 1fr 52px; gap: 10px; align-items: center; font-size: .84rem; }
+.rtb { height: 14px; background: color-mix(in srgb, var(--muted) 12%, transparent); border-radius: 4px; overflow: hidden; }
+.rtb i { display: block; height: 100%; background: #6c8fa8; border-radius: 4px; }
+.rtrow.ours .rtb i { background: var(--accent); } .rtrow.ours .rtn, .rtrow.ours .rtv { color: var(--accent-deep); font-weight: 600; }
+.rtv { font: 500 .8rem var(--font-mono); text-align: right; }
+.rttext { display: grid; gap: 8px; font-size: .97rem; line-height: 1.6; color: var(--muted); } .rttext p { margin: 0; } .rttext b { color: var(--ink); }
+@media (max-width: 640px) { .astage { aspect-ratio: 4 / 5; } }
+.alabs { position: absolute; inset: 0; pointer-events: none; }
+.alabs .vlabel { transform: translateX(-50%); }
+.alabs .vlabel.ours { color: var(--accent); }
+.alabs .sepl { position: absolute; background: var(--line); }
+table.alttab td[rowspan] { vertical-align: middle; } table.alttab td.m, table.alttab th.m { text-align: left; padding-left: 14px; } table.alttab tr:not(.ours) td.m { color: var(--ink); } table.alttab tr.grp td { border-top: 1px solid var(--line); }
+.scene-warn { margin-top: 3px; font-size: 0.78rem; color: #8a5cd0; }
+.tables.abl { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; }
+.ablnote { display: grid; gap: 10px; font-size: .92rem; line-height: 1.6; color: var(--muted); } .ablnote b { color: var(--ink); font-weight: 600; } .ablnote p { margin: 0; }
+.steplegend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: .84rem; }
+.steplegend .vir { display: inline-block; width: 140px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #440154, #3b528b, #21918c, #5ec962, #fde725); }
+.steplegend .virw { display: inline-grid; gap: 2px; } .steplegend .vir { display: block; }
+.steplegend .ends { display: flex; justify-content: space-between; font: 500 .72rem var(--font-mono); color: var(--muted); } .steplegend .ends b { font-weight: 500; }
+.steplegend > span:first-child { font-weight: 600; }
+.f7grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+@media (max-width: 860px) { .f7grid { grid-template-columns: 1fr; } }
+.f7img { position: relative; }
+.f7img img { display: block; width: 100%; height: auto; }
+.f7cov { position: absolute; top: 0; bottom: 6.2%; background: #fff; transition: opacity .7s ease; }
+.f7cov.c2 { left: 36.4%; width: 32%; } .f7cov.c3 { left: 68.5%; right: 0; }
+.f7[data-step="2"] .f7cov.c2, .f7[data-step="3"] .f7cov { opacity: 0; }
+.f7hl { position: absolute; border-radius: 6px; opacity: 0; pointer-events: none; }
+.f7[data-step="1"] .f7hl.s1, .f7[data-step="1"] .f7hl.s1b, .f7[data-step="2"] .f7hl.s2, .f7[data-step="3"] .f7hl.s3 { animation: f7p 1.2s ease-out .5s 3; }
+.f7[data-step="1"] .f7hl.s1b { animation-delay: 1.1s; }
+@keyframes f7p { 0% { opacity: 0; box-shadow: 0 0 0 0 transparent; } 30% { opacity: 1; box-shadow: 0 0 0 3px var(--c), 0 0 18px 4px var(--c); } 100% { opacity: 0; box-shadow: 0 0 0 12px transparent; } }
+.f7cap { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.f7cap li { opacity: 0; transform: translateX(14px); transition: opacity .5s ease, transform .5s ease; }
+.f7cap button { all: unset; display: block; cursor: pointer; padding: 10px 12px 10px 14px; border-left: 3px solid var(--line); border-radius: 0 8px 8px 0; font-size: .9rem; line-height: 1.5; color: var(--muted); transition: border-color .3s, background .3s, color .3s; }
+.f7cap button:focus-visible { outline: 2px solid var(--accent); }
+.f7cap .k { display: block; font: 600 .74rem var(--font-mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; color: var(--ink); }
+.f7cap b.r { color: var(--distractor); } .f7cap b.b { color: var(--accent-deep); }
+.f7[data-step="1"] .f7cap li[data-s="1"], .f7[data-step="2"] .f7cap li[data-s="1"], .f7[data-step="2"] .f7cap li[data-s="2"], .f7[data-step="3"] .f7cap li { opacity: 1; transform: none; }
+.f7[data-step="1"] li[data-s="1"] button, .f7[data-step="2"] li[data-s="2"] button, .f7[data-step="3"] li[data-s="3"] button { border-left-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.f7.static .f7cap li { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .f7cov, .f7hl { display: none; } .f7cap li { opacity: 1; transform: none; } }
+.dsa-ctl { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 700px) { .dsa-steps { grid-template-columns: repeat(3, 1fr); } .dsa-steps button span { display: none; } .dsa-hud .chip { white-space: normal; text-align: center; width: 86%; border-radius: 12px; } .dsa-hud .leg { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dsa * { transition-duration: 0s !important; animation: none !important; } }
+.dstats td:first-child, .dstats th:first-child { text-align: left; }
+.dstats tr.ours td { background: var(--accent-soft); font-weight: 600; }
+.yes { color: var(--accent); font-weight: 600; } .no { color: var(--muted); } .part { color: #c27a00; }
+
+/* step 4: static augmentation */
+.dsa-cell.s .mask { top: 3%; bottom: auto; transform: translateY(-20%); }
+.dsa-cell .sring, .dsa-cell .tring { opacity: 0; transition: opacity .5s; }
+.dsa[data-step="4"] .dsa-cell.s .sring { opacity: 1; animation: blink .9s ease-in-out .6s 2; }
+.dsa[data-step="4"] .dsa-cell.s .dis, .dsa[data-step="4"] .dsa-cell.s .tring { opacity: 1; transition-delay: calc(2.7s + var(--d)); }
+.dsa[data-step="4"] .dsa-cell.s .mask { opacity: 1; transform: none; transition-delay: calc(3.2s + var(--d)); }
+.dsa[data-step="5"] .dsa-cell .sring, .dsa[data-step="5"] .dsa-cell .tring { opacity: 1; }
+@keyframes blink { 50% { opacity: .25; } }
+.dsa[data-step="4"] .c4a { animation: chipA 2.6s .4s both; }
+.dsa[data-step="4"] .c4b { opacity: 1; transition-delay: 3s; }
+@keyframes chipA { 0% { opacity: 0; } 12%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.dsa-hud .tag { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); padding: 4px 10px; border-radius: 999px; font: 600 0.72rem var(--font-body); background: #286edc; color: #fff; opacity: 0; transition: opacity .4s; white-space: nowrap; }
+.dsa[data-step="4"] .tag.st { opacity: 1; }
+.dsa[data-step="1"] .tag.tr, .dsa[data-step="2"] .tag.tr, .dsa[data-step="3"] .tag.tr { opacity: 1; background: #e11d34; }
+/* ---------- Sections ---------- */
+section { padding-block: 64px; display: grid; gap: 24px; }
+.sec-head { display: grid; gap: 10px; }
+.sec-head.center { text-align: center; justify-items: center; }
+.sec-head p { max-width: 70ch; }
+.alt { background: var(--surface); border-block: 1px solid var(--line); }
+figure { margin: 0; display: grid; gap: 12px; }
+.plate { background: var(--plate); border: 1px solid var(--line); border-radius: 12px; padding: clamp(8px, 1.8vw, 18px); overflow: hidden; }
+.plate img { display: block; width: 100%; height: auto; }
+figcaption { color: var(--muted); font-size: 0.95rem; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.figno { font: 500 0.72rem var(--font-mono); color: var(--accent); letter-spacing: 0.05em; margin-right: 6px; }
+
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.facts div { padding: 16px 18px; display: grid; gap: 2px; }
+.facts div + div { border-left: 1px solid var(--line); }
+.facts strong { font: 600 1.4rem/1.2 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.facts span { color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+@media (max-width: 760px) { .facts { grid-template-columns: 1fr 1fr; } .facts div:nth-child(3) { border-left: 0; } .facts div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 8px; align-content: start; }
+.step .n { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--surface); display: grid; place-items: center; font: 600 0.8rem var(--font-display); }
+.step .tag { font: 500 0.7rem/1 var(--font-mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.step p { color: var(--muted); font-size: 0.98rem; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+.eq { font-family: var(--font-mono); font-size: 0.86rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; overflow-x: auto; white-space: nowrap; }
+.eq .d { color: var(--distractor); } .eq .a { color: var(--accent); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+
+/* ---------- Compare slider ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tab { border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 6px 14px; border-radius: 999px; cursor: pointer; font: 500 0.86rem var(--font-body); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cmpwrap { display: grid; grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr); gap: 12px; background: var(--plate); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.cmpwrap .inp { display: grid; gap: 6px; align-content: center; }
+.cmpwrap .inp img { width: 100%; height: auto; display: block; }
+.cmpwrap .inp span { font: 500 0.7rem var(--font-mono); color: #5d6878; text-transform: uppercase; letter-spacing: 0.06em; text-align: center; }
+.cmp { position: relative; overflow: hidden; border-radius: 8px; background: #fff; --pos: 50%; }
+.cmp img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.cmp img.top { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.cmp .line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.cmp .knob { position: absolute; top: 50%; left: var(--pos); width: 32px; height: 32px; margin: -16px 0 0 -16px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); display: grid; place-items: center; pointer-events: none; color: var(--accent); }
+.cmp .knob svg { width: 16px; height: 16px; fill: currentColor; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.cmp input:focus-visible ~ .knob { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cmp .tl, .cmp .tr { position: absolute; top: 8px; font: 600 0.78rem var(--font-body); padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #3d4757; pointer-events: none; display: inline-flex; gap: 6px; align-items: center; }
+.cmp .tl { left: 8px; } .cmp .tr { right: 8px; color: #24508f; }
+.cmp3 { touch-action: pan-y; cursor: ew-resize; }
+.cmp3 img.top { clip-path: inset(0 calc(100% - var(--p1)) 0 0); }
+.cmp3 img.mid { position: absolute; inset: 0; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--p2)) 0 0); }
+.cmp3 .line, .cmp3 .knob { left: auto; }
+.cmp3 .line.a, .cmp3 .knob.a { left: var(--p1); } .cmp3 .line.b, .cmp3 .knob.b { left: var(--p2); }
+.cmp3 .line.a { background: var(--da3); } .cmp3 .knob.a { border-color: var(--da3); color: var(--da3); }
+.cmp3 .knob { pointer-events: auto; cursor: ew-resize; padding: 0; }
+.cmp3 .knob:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cmp3 .tm { position: absolute; top: 8px; left: calc((var(--p1) + var(--p2)) / 2); transform: translateX(-50%); font: 600 0.78rem var(--font-body); padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #6b4bb0; pointer-events: none; display: inline-flex; gap: 6px; align-items: center; transition: opacity .15s; }
+.cmp3 .tm .mark { width: 15px; height: 16px; }
+.cmp3 .tm.narrow { opacity: 0; }
+.cmp .tl .mark, .cmp .tr .mark { width: 15px; height: 16px; }
+@media (max-width: 640px) { .cmpwrap { grid-template-columns: 1fr; } .cmpwrap .inp { grid-template-columns: repeat(4, 1fr); } .cmpwrap .inp span { grid-column: 1 / -1; } }
+
+.vidwrap { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.vidwrap video { display: block; width: 100%; height: auto; aspect-ratio: 2346 / 1182; background: #fff; }
+
+.tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.87rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 12px; text-align: center; white-space: nowrap; }
+th { font-weight: 600; font-size: 0.79rem; color: var(--muted); }
+thead tr:first-child th { color: var(--ink); font-size: 0.84rem; border-bottom: 1px solid var(--line); }
+thead tr:last-child th { border-bottom: 1px solid var(--line); }
+td:first-child, th:first-child { text-align: left; }
+.sep { border-left: 1px solid var(--line); }
+tr.ours td { font-weight: 600; border-top: 1px solid var(--line); }
+tr.ours td:first-child { color: var(--accent); }
+table.dense { font-size: 0.8rem; } table.dense th, table.dense td { padding: 7px 6px; } table.dense th { font-size: 0.72rem; }
+td.b1 { background: var(--best); } td.b2 { background: var(--second); }
+.ck { color: var(--accent); } .xk { color: var(--muted); }
+.legend { display: flex; gap: 14px; font-size: 0.8rem; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.tables { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: start; }
+.tables > div { display: grid; gap: 10px; min-width: 0; }
+@media (max-width: 960px) { .tables { grid-template-columns: 1fr; } }
+
+pre.bib { font: 400 0.82rem/1.6 var(--font-mono); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; margin: 0; }
+.copy { justify-self: start; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; font: 500 0.82rem var(--font-body); }
+footer { padding-block: 28px 44px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.84rem; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { .hero-mark, .hero-mark .wand, .hero-mark .spark path { animation: none; --c-anim: var(--accent); } html { scroll-behavior: auto; } }
+</style>
+
+<!-- Icon sprite: isometric token cube. Top face = 3x3 feature tokens; centre token = the distractor-corrupted token. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="2.2" height="2.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="2.2" height="2.2" fill="#ffffff"/><rect width="1.1" height="2.2" fill="#c8102e"/>
+    </pattern>
+    <symbol id="cube" viewBox="0 0 32 34">
+      <polygon style="fill:var(--c-lf)" points="2,10 16,18 16,32 2,24"/>
+      <polygon style="fill:var(--c-rf)" points="16,18 30,10 30,24 16,32"/>
+      <polygon style="fill:var(--c-tf)" points="2,10 16,2 30,10 16,18"/>
+      <polygon style="fill:var(--c-tk)" points="2.98,10 6.67,7.89 10.35,10 6.67,12.11"/>
+      <polygon style="fill:var(--c-tk)" points="7.65,12.67 11.33,10.56 15.02,12.67 11.33,14.77"/>
+      <polygon style="fill:var(--c-tk)" points="12.31,15.33 16,13.23 19.69,15.33 16,17.44"/>
+      <polygon style="fill:var(--c-tk)" points="7.65,7.33 11.33,5.23 15.02,7.33 11.33,9.44"/>
+      <polygon style="fill:var(--c-tc);stroke:var(--c-ts,none);stroke-width:0.7;stroke-dasharray:1.1 0.75" points="12.31,10 16,7.89 19.69,10 16,12.11"/>
+      <polygon style="fill:var(--c-tk)" points="16.98,12.67 20.67,10.56 24.35,12.67 20.67,14.77"/>
+      <polygon style="fill:var(--c-tk)" points="12.31,4.67 16,2.56 19.69,4.67 16,6.77"/>
+      <polygon style="fill:var(--c-tk)" points="16.98,7.33 20.67,5.23 24.35,7.33 20.67,9.44"/>
+      <polygon style="fill:var(--c-tk)" points="21.65,10 25.33,7.89 29.02,10 25.33,12.11"/>
+    </symbol>
+    <symbol id="wand" viewBox="0 0 40 36">
+      <use href="#cube" x="0" y="2" width="32" height="34"/>
+      <g class="wand"><line x1="38.6" y1="1.6" x2="21.6" y2="12.6" style="stroke:var(--c-wh);stroke-width:4.4;stroke-linecap:round"/><line x1="38.6" y1="1.6" x2="21.6" y2="12.6" style="stroke:var(--c-wd);stroke-width:2.5;stroke-linecap:round"/><line x1="24.4" y1="10.8" x2="21.6" y2="12.6" style="stroke:#f4b81c;stroke-width:2.5;stroke-linecap:round"/></g>
+      <g class="spark" style="fill:#f4b81c"><path d="M18.2,1.1000000000000005Q18.2,4.4 21.5,4.4Q18.2,4.4 18.2,7.7Q18.2,4.4 14.899999999999999,4.4Q18.2,4.4 18.2,1.1000000000000005Z"/><path d="M29.5,13.5Q29.5,15.6 31.6,15.6Q29.5,15.6 29.5,17.7Q29.5,15.6 27.4,15.6Q29.5,15.6 29.5,13.5Z"/><path d="M34.6,8.0Q34.6,9.4 36.0,9.4Q34.6,9.4 34.6,10.8Q34.6,9.4 33.2,9.4Q34.6,9.4 34.6,8.0Z"/></g>
+    </symbol>
+    <symbol id="arrows" viewBox="0 0 24 24"><path d="M9 6 3 12l6 6V6zm6 0v12l6-6-6-6z"/></symbol>
+  </defs>
+</svg>
+
+
+<nav class="rail" aria-label="Section progress"><ol><span class="fill"></span><li><a href="#viewer"><i></i><span>Interactive 3D</span></a></li><li><a href="#overview"><i></i><span>Overview</span></a></li><li><a href="#method"><i></i><span>Method</span></a></li><li><a href="#dataset"><i></i><span>Distract3D</span></a></li><li><a href="#results"><i></i><span>Results</span></a></li><li><a href="#alternatives"><i></i><span>Alternatives</span></a></li><li><a href="#bibtex"><i></i><span>BibTeX</span></a></li></ol></nav>
+<header class="hero pad" id="top">
+  <div class="wordmark" aria-label="DiFF3R">
+    <svg class="mark ours hero-mark" viewBox="0 0 40 36" width="86" height="77" aria-hidden="true"><use href="#cube" x="0" y="2" width="32" height="34"/>
+      <g class="wand"><line x1="38.6" y1="1.6" x2="21.6" y2="12.6" style="stroke:var(--c-wh);stroke-width:4.4;stroke-linecap:round"/><line x1="38.6" y1="1.6" x2="21.6" y2="12.6" style="stroke:var(--c-wd);stroke-width:2.5;stroke-linecap:round"/><line x1="24.4" y1="10.8" x2="21.6" y2="12.6" style="stroke:#f4b81c;stroke-width:2.5;stroke-linecap:round"/></g>
+      <g class="spark" style="fill:#f4b81c"><path d="M18.2,1.1000000000000005Q18.2,4.4 21.5,4.4Q18.2,4.4 18.2,7.7Q18.2,4.4 14.899999999999999,4.4Q18.2,4.4 18.2,1.1000000000000005Z"/><path d="M29.5,13.5Q29.5,15.6 31.6,15.6Q29.5,15.6 29.5,17.7Q29.5,15.6 27.4,15.6Q29.5,15.6 29.5,13.5Z"/><path d="M34.6,8.0Q34.6,9.4 36.0,9.4Q34.6,9.4 34.6,10.8Q34.6,9.4 33.2,9.4Q34.6,9.4 34.6,8.0Z"/></g></svg>
+    <span>Di<span class="ff">FF</span>3R</span>
+  </div>
+  <h1 class="title">Distractor-Free Feed-Forward 3D Reconstruction <span class="l2">via Cross-View Feature Completion</span></h1>
+  <div class="authors">
+    <span>Yeji Choi<sup>1,3</sup></span><span>Paul Hyunbin Cho<sup>1</sup></span><span>Claire Kim<sup>1</sup></span><span>Jaewon Min<sup>1</sup></span>
+    <span>Jin Hyeon Kim<sup>1</sup></span><span>Jihye Park<sup>2</sup></span><span>Hyunhee Park<sup>2</sup></span><span>Park Min Kyu<sup>2</sup></span>
+    <span>Hyungju Chun<sup>2</sup></span><span>Jeany Son<sup>3</sup></span><span>Seungryong Kim<sup>1</sup></span>
+  </div>
+  <div class="affils"><span><sup>1</sup>KAIST</span><span><sup>2</sup>Samsung</span><span><sup>3</sup>POSTECH</span></div>
+  <div class="links">
+    <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5"/></svg>Paper <small>soon</small></span>
+    <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 8h8v2H8zm0 4h8v2H8z"/></svg>arXiv <small>soon</small></span>
+    <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code <small>soon</small></span>
+    <span class="btn soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.4 0 8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3V6c0-1.7 3.6-3 8-3zm0 2C8 5 6 6.1 6 6.5S8 8 12 8s6-1.1 6-1.5S16 5 12 5z"/></svg>Distract3D <small>soon</small></span>
+    <a class="btn" href="#viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.7 8 12 11.7 5.3 8zM5 9.7l6 3.3v6.6l-6-3.3zm8 9.9V13l6-3.3v6.6z"/></svg>Interactive 3D</a>
+  </div>
+  <div class="tldr"><p><span class="lab">TL;DR:</span>DiFF3R recovers the underlying static scene from sparse, unordered images by implicitly localizing <span class="d">transient distractors</span> and <b>completing the multi-view geometry features</b> of a 3D foundation model, which then reconstruct distractor-free geometry — no masks, no poses, a single forward pass.</p><details class="abs"><summary><span>Full abstract</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></summary><div class="abs-body"><p>Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors without recovering the static content they occlude, leaving holes in the reconstruction.</p><p>We present <b>DiFF3R</b>, a feed-forward framework that approaches distractor-free reconstruction as a completion task, performed directly in the representation space of a 3D foundation model. Our key insight is that this space inherently supports both identifying the distractor-corrupted tokens and retrieving the occluded content from other views. DiFF3R learns a flow-matching model that transports the features of each view toward their distractor-free counterparts, requiring no distractor masks at inference. A novel-view synthesis branch and distractor-aware supervised contrastive loss aid cross-view completion, while token-wise adaptive inference enables efficient sampling. We also construct <b>Distract3D</b>, a paired clean-distractor dataset where inserted objects act as transient distractors or as static objects, forcing the model to distinguish them by cross-view consistency. Experiments on real-world distractor benchmarks demonstrate the effectiveness of DiFF3R.</p></div></details></div>
+</header>
+
+<!-- ================= Interactive viewer ================= -->
+<div class="pad" id="viewer">
+  <div class="wide viewer">
+    <div class="vbar">
+      <div>
+        <div class="scene-name" id="vName">MilkCookie</div>
+        <div class="scene-meta" id="vMeta">RealX3D · 60% distractor views · 10 source views</div>
+        <div class="scene-warn" id="vWarn" hidden>VGTW was trained on RobustNeRF, so these scenes are not held out for VGTW.</div>
+      </div>
+      <div class="seg" role="group" aria-label="View mode">
+        <button id="mSplit" aria-pressed="true">Split</button>
+        <button id="mDa3" aria-pressed="false"><svg class="mark da3"><use href="#cube"/></svg>DA3</button>
+        <button id="mBase" aria-pressed="false"><svg class="mark vgtw"><use href="#cube"/></svg>VGTW</button>
+        <button id="mOurs" aria-pressed="false"><svg class="mark ours"><use href="#wand"/></svg>DiFF3R</button>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="pc"></canvas>
+      <span class="vlabel l" id="labA"><svg class="mark da3"><use href="#cube"/></svg>DA3</span>
+      <span class="vlabel m" id="labL"><svg class="mark vgtw"><use href="#cube"/></svg>VGTW</span>
+      <span class="vlabel r" id="labR"><svg class="mark ours"><use href="#wand"/></svg>DiFF3R<span class="o">(Ours)</span></span>
+      <div class="divider n" id="divider1"><button id="handle1" aria-label="Drag the DA3 | VGTW boundary"><svg><use href="#arrows"/></svg></button></div>
+      <div class="divider" id="divider"><button id="handle" aria-label="Drag the VGTW | DiFF3R boundary"><svg><use href="#arrows"/></svg></button></div>
+      <div class="overlay" id="overlay"><span id="overlayText">Loading point clouds…</span></div>
+      <div class="hint" id="hint">Drag to orbit · scroll to zoom · right-drag to pan</div>
+      <div class="vtools">
+        <label for="psize" title="Point size">Size <input type="range" id="psize" min="0.4" max="2.5" step="0.05" value="1"></label>
+        <button id="spin" aria-pressed="false" title="Auto-rotate">Rotate</button>
+        <button id="reset" title="Reset view">Reset</button>
+      </div>
+    </div>
+    <div class="inputs" id="inputs"></div>
+    <div class="scenes" id="scenes"></div>
+    <p class="vnote">Two sliders, three stages: <b>DA3</b> (the backbone DiFF3R builds on) reconstructs the distractors, <b>VGTW</b> (distractor-robust feed-forward baseline) filters them out and leaves holes, <b>DiFF3R</b> fills them in. Original point maps from the 10 source views. DA3 and DiFF3R are shown without any confidence filtering, every predicted point kept (1.7–2.5M each). VGTW is shown with its default setting, confidence filtering, which is how it removes distractors.</p>
+  </div>
+</div>
+
+<!-- ================= Overview ================= -->
+<section class="pad" id="overview">
+  <div class="wide" style="display:grid; gap:24px;">
+    <div class="facts">
+      <div><strong>0 masks</strong><span>Distractor masks needed at inference</span></div>
+      <div><strong>3.7×</strong><span>Faster sampling with token-wise adaptive inference</span></div>
+      <div><strong>80K pairs</strong><span>Clean-distractor pairs in Distract3D, 141.1K images from 353 scenes</span></div>
+      <div><strong>3 benchmarks</strong><span>Lowest ATE on RealX3D, NeRF On-the-go and RobustNeRF</span></div>
+    </div>
+    <figure>
+      <div class="plate t1wrap"><div class="t1" id="t1" role="img" aria-label="Input views with people and boxes marked as distractors flow into reconstruction. VGGT keeps the distractors as artifacts, VGTW filters them out and leaves holes, and DiFF3R removes them and fills in the room behind them."><img class="p" src="t1/v1.jpg" alt="View 1 with a person marked as distractor" style="left:0.733%;top:0.000%;width:15.533%;height:28.800%;--d:0s"><img class="p" src="t1/v2.jpg" alt="View 2, clean" style="left:16.267%;top:0.000%;width:15.467%;height:28.800%;--d:0.12s"><img class="p" src="t1/v3.jpg" alt="View 3 with a box marked as distractor" style="left:31.733%;top:0.000%;width:15.633%;height:28.800%;--d:0.24s"><img class="p" src="t1/dots.jpg" alt="" style="left:47.367%;top:13.818%;width:5.300%;height:7.273%;--d:0.36s"><img class="p" src="t1/v4.jpg" alt="View N-2 with a person holding a red jacket" style="left:52.667%;top:0.000%;width:15.600%;height:28.800%;--d:0.48s"><img class="p" src="t1/v5.jpg" alt="View N-1 with a seated person" style="left:68.267%;top:0.000%;width:15.467%;height:28.800%;--d:0.6s"><img class="p" src="t1/v6.jpg" alt="View N, clean" style="left:83.733%;top:0.000%;width:15.667%;height:28.800%;--d:0.72s"><img class="p fun" src="t1/funnel.jpg" alt="" style="left:0.000%;top:28.509%;width:100.000%;height:3.927%;--d:1.5s"><img class="side fl" src="t1/vggt.jpg" alt="VGGT reconstruction keeps the distractors as artifacts" style="position:absolute;left:1.667%;top:42.909%;width:27.667%;height:57.091%;--d:2.0s;--a:2.7s"><img class="side fr" src="t1/vgtw.jpg" alt="VGTW filters the distractors out and leaves holes" style="position:absolute;left:71.667%;top:42.909%;width:28.067%;height:57.091%;--d:2.15s;--a:4.9s"><img class="p" src="t1/legend.jpg" alt="Legend: distractors, artifacts, holes" style="left:70.667%;top:33.091%;width:28.667%;height:5.818%;--d:2.3s"><div class="ctr"><img class="c1" src="t1/dis.webp" alt=""><img class="c2" src="t1/hole.webp" alt=""><img class="c3" src="t1/ours.jpg" alt="DiFF3R removes the distractors and fills in the scene behind them"></div><span class="wbar"></span><span class="hl keep" style="left:8.5%;top:57.5%;width:13%;height:30%;--a:2.9s"></span><span class="hl keep" style="left:41.5%;top:55%;width:15.5%;height:36%;--a:2.9s"></span><span class="hl hole" style="left:71.5%;top:55.5%;width:20.5%;height:21%;--a:5.1s"></span><span class="hl hole" style="left:32.5%;top:52.5%;width:26.5%;height:26.5%;--a:5.1s"></span><span class="hl fill" style="left:32.5%;top:52%;width:26.5%;height:38.5%;--a:8.5s"></span><span class="chip keep s1" style="left:15.5%;top:36.6%">Distractors kept</span><span class="chip hole s2" style="left:85.5%;top:42%">Filtered out → holes</span><span class="chip keep k1" style="left:50%;top:41.2%"><b>VGGT</b>keeps the distractors</span><span class="chip hole k2" style="left:50%;top:41.2%"><b>VGTW</b>filters them out, leaving holes</span><span class="chip fill k3" style="left:50%;top:41.2%"><b>DiFF3R</b>removes them and fills the scene behind</span><span class="ring" style="left:0.733%;width:15.533%;top:5.67%;height:22.9%;--d:1.00s"></span><span class="ring" style="left:31.733%;width:15.633%;top:5.67%;height:22.9%;--d:1.12s"></span><span class="ring" style="left:52.667%;width:15.600%;top:5.67%;height:22.9%;--d:1.24s"></span><span class="ring" style="left:68.267%;width:15.467%;top:5.67%;height:22.9%;--d:1.36s"></span></div><button class="replay" id="t1replay" type="button" aria-label="Replay animation"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Replay</button></div>
+      <figcaption><span class="figno">FIG. 1</span><b>Distractor-free feed-forward 3D reconstruction.</b> Given multi-view images with transient distractors, DiFF3R implicitly localizes the distractors without masks and completes the corrupted tokens in the geometric feature space using clean structure from other views. VGGT reconstructs the distractors as artifacts, VGTW filters them out and leaves holes, and DiFF3R removes them while filling in the scene they occluded.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= Method ================= -->
+<section class="pad alt" id="method">
+  <div class="wide sec-head center">
+    <span class="eyebrow">Method</span>
+    <h2>Localize distractors implicitly, then complete multi-view geometry features</h2>
+  </div>
+  <figure class="wide">
+    <div class="plate ovwrap"><div class="ov" id="ov" role="img" aria-label="DiFF3R pipeline: source images pass through the frozen DA3 encoder; the completion network fills distractor-corrupted tokens and target-view placeholders; frozen DA3 layers decode clean RGB and depth for source and target views, giving a distractor-free 3D reconstruction."><img class="leg" src="img/Fig_overview_24.jpg" alt=""><img class="e fade" src="ov/bg.jpg" alt="" data-t="1.8" style="--t:0.000%;--r:52.400%;--b:11.973%;--l:14.800%;--o:31.200% 44.013%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="0.0" style="--t:8.432%;--r:93.450%;--b:76.728%;--l:0.000%;--o:3.275% 15.852%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="0.35" style="--t:24.283%;--r:93.450%;--b:60.202%;--l:0.000%;--o:3.275% 32.040%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="0.7" style="--t:40.641%;--r:93.450%;--b:43.845%;--l:0.000%;--o:3.275% 48.398%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="1.0" style="--t:56.492%;--r:96.000%;--b:38.449%;--l:2.500%;--o:3.250% 59.022%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="1.0" style="--t:63.238%;--r:93.250%;--b:17.369%;--l:0.000%;--o:3.375% 72.934%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="1.3" style="--t:31.197%;--r:92.150%;--b:63.744%;--l:6.550%;--o:7.200% 33.727%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="1.45" style="--t:7.420%;--r:85.800%;--b:28.499%;--l:7.750%;--o:10.975% 39.460%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="1.85" style="--t:31.197%;--r:83.500%;--b:63.744%;--l:14.200%;--o:15.350% 33.727%;"><img class="e fade" src="ov/empty.jpg" alt="" data-t="2.0" style="--t:7.589%;--r:81.600%;--b:28.499%;--l:16.450%;--o:17.425% 39.545%;"><img class="e fly" src="img/Fig_overview_24.jpg" alt="" data-t="2.15" style="--t:8.432%;--r:93.450%;--b:76.728%;--l:0.000%;--o:3.275% 15.852%;--dx:7.675%;--dy:23.777%;--s:0.35;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="2.8" style="--t:9.444%;--r:81.950%;--b:86.509%;--l:16.850%;--o:17.450% 11.467%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="2.9" style="--t:13.322%;--r:81.950%;--b:82.462%;--l:16.850%;--o:17.450% 15.430%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="3.0" style="--t:17.369%;--r:81.950%;--b:78.415%;--l:16.850%;--o:17.450% 19.477%;"><img class="e fly" src="img/Fig_overview_24.jpg" alt="" data-t="3.3" style="--t:24.283%;--r:93.450%;--b:60.202%;--l:0.000%;--o:3.275% 32.040%;--dx:7.675%;--dy:7.589%;--s:0.35;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="3.95" style="--t:24.621%;--r:81.950%;--b:71.332%;--l:16.850%;--o:17.450% 26.644%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="4.05" style="--t:28.668%;--r:81.950%;--b:67.285%;--l:16.850%;--o:17.450% 30.691%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="4.15" style="--t:32.715%;--r:81.950%;--b:63.238%;--l:16.850%;--o:17.450% 34.739%;"><img class="e fly" src="img/Fig_overview_24.jpg" alt="" data-t="4.449999999999999" style="--t:40.641%;--r:93.450%;--b:43.845%;--l:0.000%;--o:3.275% 48.398%;--dx:7.675%;--dy:-8.769%;--s:0.35;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="5.1" style="--t:39.292%;--r:81.950%;--b:56.661%;--l:16.850%;--o:17.450% 41.315%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="5.2" style="--t:43.170%;--r:81.950%;--b:52.614%;--l:16.850%;--o:17.450% 45.278%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="5.3" style="--t:47.218%;--r:81.950%;--b:48.567%;--l:16.850%;--o:17.450% 49.325%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="5.6" style="--t:51.939%;--r:81.950%;--b:44.013%;--l:16.850%;--o:17.450% 53.963%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="5.7" style="--t:56.324%;--r:81.950%;--b:39.292%;--l:16.850%;--o:17.450% 58.516%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="5.8" style="--t:60.540%;--r:81.950%;--b:35.076%;--l:16.850%;--o:17.450% 62.732%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="5.9" style="--t:64.755%;--r:81.950%;--b:30.860%;--l:16.850%;--o:17.450% 66.948%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="6.0" style="--t:71.501%;--r:79.500%;--b:20.742%;--l:15.200%;--o:17.850% 75.379%;"><img class="e fade" src="ov/empty.jpg" alt="" data-t="6.4" style="--t:46.206%;--r:57.900%;--b:17.875%;--l:20.500%;--o:31.300% 64.165%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="6.6" style="--t:49.073%;--r:73.200%;--b:41.653%;--l:22.800%;--o:24.800% 53.710%;clip-path:polygon(22.800% 49.073%,26.800% 49.073%,26.800% 53.288%,23.550% 53.288%,23.550% 58.347%,22.800% 58.347%);"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="6.85" style="--t:53.288%;--r:72.450%;--b:37.437%;--l:23.550%;--o:25.550% 57.926%;clip-path:polygon(23.550% 53.288%,27.550% 53.288%,27.550% 57.336%,24.250% 57.336%,24.250% 62.563%,23.550% 62.563%);"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="7.1" style="--t:57.336%;--r:71.750%;--b:33.390%;--l:24.250%;--o:26.250% 61.973%;clip-path:polygon(24.250% 57.336%,28.250% 57.336%,28.250% 61.383%,24.950% 61.383%,24.950% 66.610%,24.250% 66.610%);"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="7.35" style="--t:61.383%;--r:71.050%;--b:29.174%;--l:24.950%;--o:26.950% 66.105%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="7.5" style="--t:71.669%;--r:68.000%;--b:21.079%;--l:21.500%;--o:26.750% 75.295%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="7.7" style="--t:58.179%;--r:68.400%;--b:36.762%;--l:29.100%;--o:30.350% 60.708%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="7.85" style="--t:50.590%;--r:63.700%;--b:28.499%;--l:31.500%;--o:33.900% 61.046%;"><img class="e fly" src="img/Fig_overview_24.jpg" alt="" data-t="8.15" style="--t:48.904%;--r:71.000%;--b:29.005%;--l:22.750%;--o:25.875% 59.949%;--dx:8.125%;--dy:1.096%;--s:0.4;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="8.8" style="--t:58.179%;--r:61.900%;--b:36.762%;--l:36.400%;--o:37.250% 60.708%;"><img class="e fade" src="ov/empty.jpg" alt="" data-t="8.9" style="--t:48.398%;--r:60.900%;--b:28.162%;--l:37.950%;--o:38.525% 60.118%;"><img class="e wipedown" src="img/Fig_overview_24.jpg" alt="" data-t="9.0" style="--t:49.073%;--r:61.000%;--b:28.668%;--l:38.100%;--o:38.550% 60.202%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="9.5" style="--t:71.838%;--r:59.400%;--b:20.742%;--l:36.750%;--o:38.675% 75.548%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="10.0" style="--t:3.373%;--r:65.250%;--b:88.196%;--l:27.750%;--o:31.250% 7.589%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="10.1" style="--t:31.197%;--r:79.800%;--b:63.744%;--l:18.300%;--o:19.250% 33.727%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="10.3" style="--t:12.479%;--r:61.600%;--b:77.403%;--l:23.900%;--o:31.150% 17.538%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="10.7" style="--t:21.922%;--r:68.000%;--b:73.019%;--l:30.600%;--o:31.300% 24.452%;"><img class="e pop2" src="img/Fig_overview_24.jpg" alt="" data-t="10.85" style="--t:23.609%;--r:57.500%;--b:57.504%;--l:20.250%;--o:31.375% 33.052%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="11.4" style="--t:31.197%;--r:55.700%;--b:63.744%;--l:42.000%;--o:43.150% 33.727%;"><img class="e fade" src="ov/empty.jpg" alt="" data-t="11.5" style="--t:7.589%;--r:53.700%;--b:28.499%;--l:44.200%;--o:45.250% 39.545%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="11.7" style="--t:9.781%;--r:54.100%;--b:86.003%;--l:44.600%;--o:45.250% 11.889%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="11.82" style="--t:13.997%;--r:54.100%;--b:81.956%;--l:44.600%;--o:45.250% 16.020%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="11.94" style="--t:18.044%;--r:54.100%;--b:77.740%;--l:44.600%;--o:45.250% 20.152%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="12.06" style="--t:24.789%;--r:54.100%;--b:70.995%;--l:44.600%;--o:45.250% 26.897%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="12.18" style="--t:29.005%;--r:54.100%;--b:66.779%;--l:44.600%;--o:45.250% 31.113%;"><img class="e flash" src="img/Fig_overview_24.jpg" alt="" data-t="12.18" style="--t:28.668%;--r:81.950%;--b:67.285%;--l:16.850%;--o:17.450% 30.691%;transform:translate(27.750%,0.337%);"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="12.3" style="--t:33.221%;--r:54.100%;--b:62.563%;--l:44.600%;--o:45.250% 35.329%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="12.42" style="--t:39.460%;--r:54.100%;--b:56.324%;--l:44.600%;--o:45.250% 41.568%;"><img class="e flash" src="img/Fig_overview_24.jpg" alt="" data-t="12.42" style="--t:39.292%;--r:81.950%;--b:56.661%;--l:16.850%;--o:17.450% 41.315%;transform:translate(27.750%,0.169%);"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="12.54" style="--t:43.676%;--r:54.100%;--b:52.108%;--l:44.600%;--o:45.250% 45.784%;"><img class="e flash" src="img/Fig_overview_24.jpg" alt="" data-t="12.54" style="--t:43.170%;--r:81.950%;--b:52.614%;--l:16.850%;--o:17.450% 45.278%;transform:translate(27.750%,0.506%);"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="12.66" style="--t:47.892%;--r:54.100%;--b:47.892%;--l:44.600%;--o:45.250% 50.000%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="12.78" style="--t:52.108%;--r:54.100%;--b:43.845%;--l:44.600%;--o:45.250% 54.132%;"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="12.93" style="--t:56.324%;--r:54.100%;--b:39.292%;--l:44.600%;--o:45.250% 58.516%;"><img class="e flash" src="img/Fig_overview_24.jpg" alt="" data-t="12.93" style="--t:56.324%;--r:81.950%;--b:39.292%;--l:16.850%;--o:17.450% 58.516%;transform:translate(27.750%,0.000%);"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="13.05" style="--t:60.540%;--r:54.100%;--b:35.245%;--l:44.600%;--o:45.250% 62.648%;"><img class="e flash" src="img/Fig_overview_24.jpg" alt="" data-t="13.05" style="--t:60.540%;--r:81.950%;--b:35.076%;--l:16.850%;--o:17.450% 62.732%;transform:translate(27.750%,0.000%);"><img class="e pop" src="img/Fig_overview_24.jpg" alt="" data-t="13.17" style="--t:64.755%;--r:54.100%;--b:30.860%;--l:44.600%;--o:45.250% 66.948%;"><img class="e flash" src="img/Fig_overview_24.jpg" alt="" data-t="13.17" style="--t:64.755%;--r:81.950%;--b:30.860%;--l:16.850%;--o:17.450% 66.948%;transform:translate(27.750%,0.000%);"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="13.4" style="--t:71.501%;--r:52.600%;--b:20.742%;--l:43.300%;--o:45.350% 75.379%;"><img class="e wipel" src="img/Fig_overview_24.jpg" alt="" data-t="13.6" style="--t:73.862%;--r:56.500%;--b:21.754%;--l:40.300%;--o:41.900% 76.054%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="14.3" style="--t:31.197%;--r:51.400%;--b:63.744%;--l:46.200%;--o:47.400% 33.727%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="14.45" style="--t:7.420%;--r:45.150%;--b:29.174%;--l:48.300%;--o:51.575% 39.123%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="14.85" style="--t:20.236%;--r:44.000%;--b:74.705%;--l:54.650%;--o:55.325% 22.766%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="14.85" style="--t:51.939%;--r:44.000%;--b:43.002%;--l:54.650%;--o:55.325% 54.469%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="15.0" style="--t:12.142%;--r:41.400%;--b:66.273%;--l:55.800%;--o:57.200% 22.934%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="15.1" style="--t:43.508%;--r:41.400%;--b:34.570%;--l:55.800%;--o:57.200% 54.469%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="15.4" style="--t:20.236%;--r:39.800%;--b:74.705%;--l:58.500%;--o:59.350% 22.766%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="15.4" style="--t:51.939%;--r:39.800%;--b:43.002%;--l:58.500%;--o:59.350% 54.469%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="15.6" style="--t:1.012%;--r:25.500%;--b:46.712%;--l:60.000%;--o:67.250% 27.150%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="15.9" style="--t:53.288%;--r:25.400%;--b:40.641%;--l:59.900%;--o:67.250% 56.324%;"><img class="e up" src="img/Fig_overview_24.jpg" alt="" data-t="16.1" style="--t:59.865%;--r:25.500%;--b:21.417%;--l:60.000%;--o:67.250% 69.224%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="16.4" style="--t:78.583%;--r:25.400%;--b:13.997%;--l:59.900%;--o:67.250% 82.293%;"><img class="e wipe" src="img/Fig_overview_24.jpg" alt="" data-t="16.9" style="--t:21.079%;--r:23.900%;--b:73.862%;--l:74.250%;--o:75.175% 23.609%;"><img class="e wipe slow" src="img/Fig_overview_24.jpg" alt="" data-t="17.1" style="--t:0.675%;--r:0.000%;--b:33.390%;--l:75.750%;--o:87.875% 33.642%;"><img class="e fade" src="img/Fig_overview_24.jpg" alt="" data-t="18.3" style="--t:66.610%;--r:4.000%;--b:17.032%;--l:80.000%;--o:88.000% 74.789%;"></div><button class="replay" id="ovreplay" type="button" aria-label="Replay animation"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>Replay</button></div>
+    <ol class="ovsteps" id="ovsteps"><li><button type="button" data-k="0"><b>Encode</b><span>Frozen DA3 encoder <i>ℰ</i><sub>1:K</sub> extracts features from the source images and, for training, from the all-clean images.</span></button></li><li><button type="button" data-k="1"><b>Complete</b><span><i>F</i><sub>θ</sub> restores the source-view features and, from the target pose, generates novel-view features.</span></button></li><li><button type="button" data-k="2"><b>Decode</b><span>The remaining DA3 layers <i>ℰ</i><sub>K+1:L</sub> and the heads decode RGB and depth.</span></button></li><li><button type="button" data-k="3"><b>Reconstruct</b><span>Distractor-free 3D reconstruction.</span></button></li></ol>
+    <figcaption><span class="figno">FIG. 2</span><b>Overview of DiFF3R.</b> The completion network <i>F</i><sub>θ</sub> operates in the intermediate representation space of a frozen DA3 encoder. Supervised by <i>z</i><sub>K</sub><sup>clean</sup> from all-clean images, it fills in the distractor-corrupted tokens of the source features and synthesizes tokens at the target-view placeholders. The frozen DA3 layers then decode clean geometry and RGB. No distractor masks are required at inference.</figcaption>
+  </figure>
+  <div class="wide steps">
+    <div class="step"><span class="n">1</span><span class="tag">Flow matching</span><h3>Start from the corrupted features</h3><p>Most tokens are already near their clean counterparts, so the flow starts from the perturbed source features instead of noise and transports every view toward its distractor-free features.</p></div>
+    <div class="step"><span class="n">2</span><span class="tag">Training</span><h3>Novel views and SupCon</h3><p>Target views specified only by pose must be filled entirely from other views. A supervised contrastive loss pulls completed distractor tokens toward clean features of the same 3D point and away from distractor features.</p></div>
+    <div class="step"><span class="n">3</span><span class="tag">Inference</span><h3>Token-wise adaptive steps</h3><p>Static tokens stop once their remaining motion is small and jump to the endpoint, while distractor tokens keep refining. Runtime drops from 87.65 s to 23.42 s with no loss in quality.</p></div>
+  </div>
+  <div class="col"><div class="eq">z̃<sub>K</sub> = [ <span class="d">z<sub>K</sub><sup>src</sup></span> + σε ; ε<sup>tgt</sup> ] &nbsp;⟶&nbsp; <span class="a">ẑ<sub>K</sub><sup>clean</sup></span> &nbsp;&nbsp;|&nbsp;&nbsp; ℒ = ℒ<sub>flow</sub> + λ<sub>attn</sub>ℒ<sub>attn</sub> + λ<sub>SupCon</sub>ℒ<sub>SupCon</sub></div></div>
+</section>
+
+<!-- ================= Dataset ================= -->
+<section class="pad" id="dataset">
+  <div class="wide sec-head center">
+    <span class="eyebrow">Dataset</span>
+    <h2>Distract3D: transient or static is decided by consistency</h2>
+    <p class="muted">80K pixel-aligned clean-distractor pairs in about 20K four-view groups, rendered from 353 Hypersim scenes at 1024×768, with 141.1K unique images in total. Every view comes with a distractor mask, camera pose, depth map and point map. An inserted object is either a <b style="color:var(--distractor)">transient distractor</b> seen in only some views, or a <b style="color:var(--accent)">static object</b> present in every view that must be kept.</p>
+  </div>
+
+  <div class="wide dsa" id="dsa" data-step="0">
+    <div class="dsa-stage" role="img" aria-label="Animation of the Distract3D construction pipeline: four views of one scene are grouped, objects are placed and rendered into them with shadows, then the view zooms out to hundreds of generated samples.">
+      <div class="dsa-zoom"><div class="dsa-atlas"></div><div class="dsa-cell t" style="left:45.8333%;top:44.4444%;--d:0.00s"><img src="ds/g0_clean.jpg" alt=""><img class="dis" src="ds/g0_dis.jpg" alt=""><img class="obj" src="ds/g0_obj.png" alt=""><img class="out" src="ds/g0_out.png" alt=""><img class="mask" src="ds/g0_mask.png" alt=""></div><div class="dsa-cell t" style="left:50.0000%;top:44.4444%;--d:0.18s"><img src="ds/g1_clean.jpg" alt=""><img class="dis" src="ds/g1_dis.jpg" alt=""><img class="obj" src="ds/g1_obj.png" alt=""><img class="out" src="ds/g1_out.png" alt=""><img class="mask" src="ds/g1_mask.png" alt=""></div><div class="dsa-cell t" style="left:45.8333%;top:50.0000%;--d:0.36s"><img src="ds/g2_clean.jpg" alt=""><img class="dis" src="ds/g2_dis.jpg" alt=""><img class="obj" src="ds/g2_obj.png" alt=""><img class="out" src="ds/g2_out.png" alt=""><img class="mask" src="ds/g2_mask.png" alt=""></div><div class="dsa-cell t" style="left:50.0000%;top:50.0000%;--d:0.54s"><img src="ds/g3_clean.jpg" alt=""><img class="dis" src="ds/g3_dis.jpg" alt=""><img class="obj" src="ds/g3_obj.png" alt=""><img class="out" src="ds/g3_out.png" alt=""><img class="mask" src="ds/g3_mask.png" alt=""></div><div class="dsa-cell s" style="left:45.8333%;top:44.4444%;--d:0.00s"><img src="ds/s0_clean.jpg" alt=""><img class="dis" src="ds/s0_dis.jpg" alt=""><img class="sring" src="ds/s0_sring.png" alt=""><img class="tring" src="ds/s0_tring.png" alt=""><img class="mask" src="ds/s0_mask.png" alt=""></div><div class="dsa-cell s" style="left:50.0000%;top:44.4444%;--d:0.12s"><img src="ds/s1_clean.jpg" alt=""><img class="dis" src="ds/s1_dis.jpg" alt=""><img class="sring" src="ds/s1_sring.png" alt=""><img class="tring" src="ds/s1_tring.png" alt=""><img class="mask" src="ds/s1_mask.png" alt=""></div><div class="dsa-cell s" style="left:45.8333%;top:50.0000%;--d:0.24s"><img src="ds/s2_clean.jpg" alt=""><img class="dis" src="ds/s2_dis.jpg" alt=""><img class="sring" src="ds/s2_sring.png" alt=""><img class="tring" src="ds/s2_tring.png" alt=""><img class="mask" src="ds/s2_mask.png" alt=""></div><div class="dsa-cell s" style="left:50.0000%;top:50.0000%;--d:0.36s"><img src="ds/s3_clean.jpg" alt=""><img class="dis" src="ds/s3_dis.jpg" alt=""><img class="sring" src="ds/s3_sring.png" alt=""><img class="tring" src="ds/s3_tring.png" alt=""><img class="mask" src="ds/s3_mask.png" alt=""></div></div>
+      <div class="dsa-hud">
+        <span class="vl" style="left:12.5%;top:0%">V1</span><span class="vl" style="left:50%;top:0%">V2</span><span class="vl" style="left:12.5%;top:50%">V3</span><span class="vl" style="left:50%;top:50%">V4</span>
+        <span class="chip c1">Four views of one Hypersim scene · ≥25% covisibility</span>
+        <span class="chip c2">Objaverse-LVIS objects placed on support surfaces</span>
+        <span class="tag tr">Transient-only group</span><span class="tag st">Static-augmented group</span>
+        <span class="chip c4a">One static object fixed in the world, present in every view and kept in the clean target</span>
+        <span class="chip c4b">One transient object per view; the mask covers it but excludes the static object</span>
+        <span class="chip c3">Rendered with shadows, composited → clean · distractor · mask (object + shadow)</span>
+        <div class="leg"><span><i style="background:#e11d34"></i>Transient distractor</span><span><i style="background:#286edc"></i>Static object</span></div>
+        <div class="count">
+          <div><b data-to="353">0</b><span>scenes</span></div>
+          <div><b data-to="20" data-suf="K">0</b><span>four-view groups</span></div>
+          <div><b data-to="80" data-suf="K">0</b><span>clean-distractor pairs</span></div>
+          <div><b data-to="141.1" data-suf="K" data-dec="1">0</b><span>unique images</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="dsa-steps" role="list">
+      <button type="button" data-s="1"><em>STEP 1</em><b>Multi-view grouping</b><span>Overlapping views, so content hidden in one view stays visible in others.</span><i class="bar"></i></button>
+      <button type="button" data-s="2"><em>STEP 2</em><b>Object placement</b><span>100 Objaverse-LVIS objects from 30 categories, set on floors or support surfaces.</span><i class="bar"></i></button>
+      <button type="button" data-s="3"><em>STEP 3</em><b>Rendering &amp; compositing</b><span>Blender Cycles with estimated lighting, occlusion and cast shadows in linear HDR.</span><i class="bar"></i></button>
+      <button type="button" data-s="4"><em>STEP 4</em><b>Static augmentation</b><span>Add a persistent object that must be kept, so appearance alone cannot tell distractors apart.</span><i class="bar"></i></button>
+      <button type="button" data-s="5"><em>RESULT</em><b>Distract3D at scale</b><span>Transient-only and static-augmented groups across 353 scenes.</span><i class="bar"></i></button>
+    </div>
+    <div class="dsa-ctl"><span class="muted" style="font-size:.84rem">Every image is a real Distract3D sample: a transient-only group (steps 1–3) and a static-augmented group with independent distractors (step 4). Click a step to jump.</span><button class="tab" id="dsaPause" type="button" aria-pressed="false">Pause</button></div>
+  </div>
+
+  <div class="wide" style="display:grid; gap:10px;">
+    <h3>Compared with existing distractor datasets</h3>
+    <div class="tablewrap"><table class="dstats">
+      <thead><tr><th>Dataset</th><th>Venue</th><th>Scenes</th><th>Images</th><th>Resolution</th><th>Paired GT</th><th>Pose</th><th>Depth</th><th>Point map</th><th>Distractor mask</th></tr></thead>
+      <tbody>
+        <tr><td>RobustNeRF</td><td>CVPR'23</td><td>4</td><td>1.6K</td><td>4032×3024</td><td class="part">△<sup>†</sup></td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+        <tr><td>NeRF On-the-go</td><td>CVPR'24</td><td>12</td><td>2.2K</td><td>~4032×3024</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+        <tr><td>DF3DV-1K</td><td>ECCV'26</td><td>1K</td><td>89.9K</td><td>~4032×3024</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+        <tr><td>RealX3D-dynamic</td><td>IJCV'26</td><td>8</td><td>495</td><td>7008×4672</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td></tr>
+        <tr class="ours"><td>Distract3D (Ours)</td><td>–</td><td>353</td><td>141.1K</td><td>1024×768</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="font-size:.84rem">Resolution is the original image resolution. △ partial; <sup>†</sup>pairs only for a subset of scenes. Distract3D images: 86.1K transient-only and 55.0K static-augmented (the two static-augmented variants, shared and independent distractors, share about 18K clean targets).</p>
+  </div>
+
+
+
+</section>
+
+<!-- ================= Results ================= -->
+<section class="pad alt" id="results">
+  <div class="wide sec-head center">
+    <span class="eyebrow">Results</span>
+    <h2>DiFF3R gives the most accurate point maps and camera poses under transient distractors.</h2>
+  </div>
+
+
+  <div class="wide" style="display:grid; gap:10px;" id="qtabs">
+    <h3>Quantitative results</h3>
+    <div class="tabs" role="tablist" aria-label="Result tables">
+      <button class="tab" role="tab" aria-selected="true" data-qt="pm">Point map estimation on RealX3D</button>
+      <button class="tab" role="tab" aria-selected="false" data-qt="cp">Camera pose estimation on RealX3D, NeRF On-the-go and RobustNeRF</button>
+    </div>
+    <div class="qpanel" data-qp="pm" style="display:grid; gap:10px;">
+    <p class="muted small">Under 20/40/60% distractor ratios, three groups per scene at each ratio. Acc, Comp and Overall are in cm. All methods use unthresholded point maps except VGTW, which uses 50th-percentile confidence thresholding and mask filtering following its official setting.</p>
+    <div class="tablewrap"><table class="dense">
+      <thead>
+        <tr><th rowspan="2">Method</th><th colspan="4" class="sep">20%</th><th colspan="4" class="sep">40%</th><th colspan="4" class="sep">60%</th><th colspan="4" class="sep">Avg.</th></tr>
+        <tr><th class="sep">Acc↓</th><th>Comp↓</th><th>Overall↓</th><th>NC↑</th><th class="sep">Acc↓</th><th>Comp↓</th><th>Overall↓</th><th>NC↑</th><th class="sep">Acc↓</th><th>Comp↓</th><th>Overall↓</th><th>NC↑</th><th class="sep">Acc↓</th><th>Comp↓</th><th>Overall↓</th><th>NC↑</th></tr>
+      </thead>
+      <tbody>
+          <tr><td>Fast3R</td><td class="sep">14.63</td><td>9.14</td><td>11.88</td><td>0.683</td><td class="sep">14.15</td><td>7.93</td><td>11.04</td><td>0.667</td><td class="sep">16.43</td><td>8.09</td><td>12.26</td><td>0.661</td><td class="sep">15.07</td><td>8.39</td><td>11.73</td><td>0.670</td></tr>
+          <tr><td>VGGT</td><td class="sep">5.31</td><td>3.46</td><td>4.39</td><td>0.829</td><td class="sep">7.28</td><td>3.70</td><td>5.49</td><td>0.812</td><td class="sep">8.76</td><td>3.79</td><td>6.27</td><td>0.804</td><td class="sep">7.11</td><td>3.65</td><td>5.38</td><td>0.815</td></tr>
+          <tr><td>π³</td><td class="sep">7.17</td><td>4.61</td><td>5.89</td><td>0.804</td><td class="sep">8.75</td><td>4.36</td><td>6.56</td><td>0.791</td><td class="sep">10.43</td><td>4.66</td><td>7.54</td><td>0.777</td><td class="sep">8.78</td><td>4.54</td><td>6.66</td><td>0.791</td></tr>
+          <tr><td>DA3</td><td class="sep">4.41</td><td class="b2">2.46</td><td class="b2">3.44</td><td class="b2">0.863</td><td class="sep">6.21</td><td class="b1">2.42</td><td class="b2">4.31</td><td class="b2">0.853</td><td class="sep">7.51</td><td class="b1">2.29</td><td class="b2">4.90</td><td class="b2">0.852</td><td class="sep">6.04</td><td class="b1">2.39</td><td class="b2">4.22</td><td class="b2">0.856</td></tr>
+          <tr><td>VGTW</td><td class="sep b2">3.88</td><td>11.38</td><td>7.63</td><td>0.854</td><td class="sep b2">4.19</td><td>11.30</td><td>7.75</td><td>0.843</td><td class="sep b2">4.40</td><td>9.43</td><td>6.91</td><td>0.842</td><td class="sep b2">4.16</td><td>10.70</td><td>7.43</td><td>0.846</td></tr>
+          <tr class="ours"><td>DiFF3R (Ours)</td><td class="sep b1">3.06</td><td class="b1">2.39</td><td class="b1">2.73</td><td class="b1">0.865</td><td class="sep b1">3.68</td><td class="b2">2.63</td><td class="b1">3.15</td><td class="b1">0.858</td><td class="sep b1">3.82</td><td class="b2">2.32</td><td class="b1">3.07</td><td class="b1">0.861</td><td class="sep b1">3.52</td><td class="b2">2.45</td><td class="b1">2.98</td><td class="b1">0.861</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="qpanel" data-qp="cp" style="display:grid; gap:10px;" hidden>
+    <p class="muted small">Averaged over 20/40/60% distractor ratios; per-ratio results are in the paper. <sup>†</sup>VGTW was trained on RobustNeRF, so RobustNeRF is not held out for it.</p>
+    <div class="tablewrap"><table>
+      <thead>
+        <tr><th rowspan="2">Method</th><th colspan="3" class="sep">RealX3D</th><th colspan="3" class="sep">NeRF On-the-go</th><th colspan="3" class="sep">RobustNeRF</th></tr>
+        <tr><th class="sep">ATE↓</th><th>RPE<sub>t</sub>↓</th><th>RPE<sub>r</sub>↓</th><th class="sep">ATE↓</th><th>RPE<sub>t</sub>↓</th><th>RPE<sub>r</sub>↓</th><th class="sep">ATE↓</th><th>RPE<sub>t</sub>↓</th><th>RPE<sub>r</sub>↓</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Fast3R</td><td class="sep">2.18</td><td>3.39</td><td>0.540</td><td class="sep">10.1</td><td>17.3</td><td>4.97</td><td class="sep">9.12</td><td>18.8</td><td>3.71</td></tr>
+        <tr><td>VGGT</td><td class="sep">0.848</td><td>1.30</td><td>0.189</td><td class="sep">1.60</td><td>2.88</td><td>0.473</td><td class="sep">0.950</td><td>1.76</td><td>0.462</td></tr>
+        <tr><td>π³</td><td class="sep">0.857</td><td>1.37</td><td>0.195</td><td class="sep">1.64</td><td>2.81</td><td>0.417</td><td class="sep">0.921</td><td>1.72</td><td class="b2">0.329</td></tr>
+        <tr><td>DA3</td><td class="sep b2">0.499</td><td class="b1">0.852</td><td class="b2">0.149</td><td class="sep b2">0.994</td><td class="b2">1.78</td><td class="b2">0.304</td><td class="sep b2">0.852</td><td class="b2">1.65</td><td>0.432</td></tr>
+        <tr><td>VGTW</td><td class="sep">1.01</td><td>1.51</td><td>0.232</td><td class="sep">1.76</td><td>3.26</td><td>0.598</td><td class="sep">1.33<sup>†</sup></td><td>2.47<sup>†</sup></td><td>0.756<sup>†</sup></td></tr>
+        <tr class="ours"><td>DiFF3R (Ours)</td><td class="sep b1">0.482</td><td class="b2">0.863</td><td class="b1">0.140</td><td class="sep b1">0.921</td><td class="b1">1.62</td><td class="b1">0.301</td><td class="sep b1">0.713</td><td class="b1">1.29</td><td class="b1">0.317</td></tr>
+      </tbody>
+    </table></div>
+    </div>
+    <div class="legend"><span><i style="background:var(--best)"></i>Best</span><span><i style="background:var(--second)"></i>Second best</span></div>
+  </div>
+
+
+  <div class="wide" style="display:grid; gap:12px;">
+    <div class="sec-head" style="gap:6px;">
+      <h3>Completed images, decoded from the same features</h3>
+      <p class="muted small">Drag to compare a source view with the image DiFF3R decodes after completion (from Fig. 8 of the paper). Switch the right side to see how many integration steps each token received: static tokens stop after about 5 steps, distractor tokens run up to 50.</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Right side">
+      <button class="tab" aria-selected="true" id="rOurs">Completed image</button>
+      <button class="tab" aria-selected="false" id="rSteps">Token-wise steps (5–50)</button>
+    </div>
+    <div class="steplegend" id="stepLegend" hidden><span>Inference steps per token</span><span class="virw"><i class="vir"></i><span class="ends"><b>5</b><b>50</b></span></span><span class="muted small">Purple: static token, stopped after the first few steps. Yellow: distractor token, refined until late steps (up to 50).</span></div>
+    <div class="two" style="gap:12px;">
+      <div class="cmp" data-cmp>
+        <img src="cmp/rgb1_ours.jpg" data-right="1" alt="DiFF3R completed image, view 1">
+        <img class="top" src="cmp/rgb1_src.jpg" alt="Source image with distractors, view 1">
+        <span class="line"></span><span class="tl">Source</span><span class="tr" data-rlabel>DiFF3R</span>
+        <input type="range" min="0" max="100" value="55" aria-label="Compare source and completed image, view 1">
+        <span class="knob"><svg><use href="#arrows"/></svg></span>
+      </div>
+      <div class="cmp" data-cmp>
+        <img src="cmp/rgb2_ours.jpg" data-right="2" alt="DiFF3R completed image, view 2">
+        <img class="top" src="cmp/rgb2_src.jpg" alt="Source image with distractors, view 2">
+        <span class="line"></span><span class="tl">Source</span><span class="tr" data-rlabel>DiFF3R</span>
+        <input type="range" min="0" max="100" value="55" aria-label="Compare source and completed image, view 2">
+        <span class="knob"><svg><use href="#arrows"/></svg></span>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ================= Alternative approaches ================= -->
+<section class="pad" id="alternatives">
+  <div class="wide sec-head center">
+    <span class="eyebrow">Other ways to handle distractors</span>
+    <h2>Other approaches either miss the distractors or need more than images.</h2>
+  </div>
+
+  <div class="wide altblk" id="blk-dyn">
+    <div class="althead"><span class="altno">1</span><div><h3>vs. Dynamic reconstruction</h3><p class="muted small">Easi3R and VGGT4D find dynamic regions from the attention of DUSt3R and VGGT over temporal windows; their static points are shown. Built for video with continuous motion, they struggle when distractors appear, vanish or change across unordered views with large parallax: VGGT4D often keeps the distractors, and Easi3R marks static regions seen under large viewpoint changes as dynamic, leaving holes. 60% distractor views, as in the supplementary figure.</p></div></div>
+    <div class="viewer alt" data-panel="dyn">
+      <div class="vbar"><div><div class="scene-name"></div><div class="scene-meta"></div></div></div>
+      <div class="stage astage"><canvas></canvas><div class="alabs"></div><div class="overlay" hidden><span>Loading…</span></div>
+        <div class="hint">Drag to orbit · scroll to zoom · all three panels share one camera</div>
+        <div class="vtools"><label title="Point size">Size <input type="range" class="asz" min="0.4" max="2.5" step="0.05" value="1"></label><button class="ares" title="Reset view">Reset</button></div>
+      </div>
+      <div class="inputs"></div>
+      <div class="scenes ascenes"></div>
+      <p class="vnote"></p>
+    </div>
+  </div>
+  <div class="wide altblk" id="blk-inp">
+    <div class="althead"><span class="altno">2</span><div><h3>vs. Inpainting-then-reconstruction</h3><p class="muted small">MVInpainter fills the masked regions of each view in 2D before DA3 reconstruction; FreeInpaint predicts clean geometry directly from masked views. Both need a distractor mask for every view, here the annotated masks, shown as insets. Inpainted regions often keep traces of the distractors or turn blurry, and plausible inpainting does not guarantee correct surface placement. DiFF3R gets no mask and recovers the content from views that actually observe it.</p></div></div>
+    <div class="viewer alt" data-panel="inp">
+      <div class="vbar"><div><div class="scene-name"></div><div class="scene-meta"></div></div></div>
+      <div class="stage astage"><canvas></canvas><div class="alabs"></div><div class="overlay" hidden><span>Loading…</span></div>
+        <div class="hint">Drag to orbit · scroll to zoom · all three panels share one camera</div>
+        <div class="vtools"><label title="Point size">Size <input type="range" class="asz" min="0.4" max="2.5" step="0.05" value="1"></label><button class="ares" title="Reset view">Reset</button></div>
+      </div>
+      <div class="inputs"></div>
+      <div class="scenes ascenes"></div>
+      <p class="vnote"></p>
+    </div>
+  </div>
+  <div class="wide altblk" id="blk-gs">
+    <div class="althead"><span class="altno">3</span><div><h3>vs. Distractor-free 3DGS</h3><p class="muted small">SpotLessSplats masks distractor pixels out of its loss and DeSplat models them with per-view Gaussians; both are optimized per scene and need camera poses and an initial point cloud (here DA3 cameras, drawn in teal, and 100K DA3 points). Shown as point maps unprojected from their rendered depth. With ten views, per-scene optimization struggles to separate distractors and leaves noisy, floating geometry.</p></div></div>
+    <div class="viewer alt" data-panel="gs">
+      <div class="vbar"><div><div class="scene-name"></div><div class="scene-meta"></div></div></div>
+      <div class="stage astage"><canvas></canvas><div class="alabs"></div><div class="overlay" hidden><span>Loading…</span></div>
+        <div class="hint">Drag to orbit · scroll to zoom · all three panels share one camera</div>
+        <div class="vtools"><label title="Point size">Size <input type="range" class="asz" min="0.4" max="2.5" step="0.05" value="1"></label><button class="ares" title="Reset view">Reset</button></div>
+      </div>
+      <div class="inputs"></div>
+      <div class="scenes ascenes"></div>
+      <p class="vnote"></p>
+    </div>
+    <div class="rt">
+      <div class="rtbars" role="img" aria-label="Runtime per group: SpotLessSplats 806 s, DeSplat 325 s, DiFF3R 25 s.">
+        <div class="rtrow"><span class="rtn">SpotLessSplats</span><span class="rtb"><i style="width:100%"></i></span><span class="rtv">806 s</span></div>
+        <div class="rtrow"><span class="rtn">DeSplat</span><span class="rtb"><i style="width:40.3%"></i></span><span class="rtv">325 s</span></div>
+        <div class="rtrow ours"><span class="rtn">DiFF3R (Ours)</span><span class="rtb"><i style="width:3.1%"></i></span><span class="rtv">25 s</span></div>
+      </div>
+      <div class="rttext">
+        <p><b>Runtime per group (10 views).</b> SpotLessSplats and DeSplat optimize every scene from scratch with given camera poses. DiFF3R reconstructs in a single feed-forward pass, <b>13×</b> and <b>32×</b> faster, with less than half their geometry error (2.98 vs 6.45 / 6.65 cm).</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section class="pad" id="bibtex">
+  <div class="col" style="display:grid; gap:14px;">
+    <span class="eyebrow">Citation</span>
+    <h2>BibTeX</h2>
+<pre class="bib" id="bib">@article{choi2027diff3r,
+  title   = {DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction
+             via Cross-View Feature Completion},
+  author  = {Choi, Yeji and Cho, Paul Hyunbin and Kim, Claire and Min, Jaewon
+             and Kim, Jin Hyeon and Park, Jihye and Park, Hyunhee and Park, Min Kyu
+             and Chun, Hyungju and Son, Jeany and Kim, Seungryong},
+  journal = {arXiv preprint},
+  year    = {2027}
+}</pre>
+    <button class="copy" id="copyBib">Copy BibTeX</button>
+  </div>
+</section>
+
+<footer class="pad"><div class="col">DiFF3R · KAIST · Samsung · POSTECH</div></footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+
+<script>
+// ---------- 2D compare sliders, tabs, copy (no dependencies) ----------
+(function () {
+  function bindCmp(el) {
+    const r = el.querySelector("input");
+    const set = () => el.style.setProperty("--pos", r.value + "%");
+    r.addEventListener("input", set); set();
+  }
+  document.querySelectorAll(".cmp:not(.cmp3)").forEach(bindCmp);
+
+
+  const rO = document.getElementById("rOurs"), rS = document.getElementById("rSteps");
+  function right(kind) {
+    rO.setAttribute("aria-selected", kind === "ours"); rS.setAttribute("aria-selected", kind === "steps");
+    document.querySelectorAll("[data-right]").forEach(im => im.src = "cmp/rgb" + im.dataset.right + "_" + kind + ".jpg");
+    document.querySelectorAll("[data-rlabel]").forEach(s => s.textContent = kind === "ours" ? "DiFF3R" : "Steps per token");
+    document.getElementById("stepLegend").hidden = kind !== "steps";
+  }
+
+  document.querySelectorAll("#qtabs [data-qt]").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll("#qtabs [data-qt]").forEach(x => x.setAttribute("aria-selected", x === t));
+    document.querySelectorAll("#qtabs [data-qp]").forEach(p => p.hidden = p.dataset.qp !== t.dataset.qt);
+  }));
+
+  // ---- left rail: active section + progress fill
+  (function () {
+    const rail = document.querySelector(".rail"); if (!rail) return;
+    const links = [...rail.querySelectorAll("a")], secs = links.map(a => document.querySelector(a.getAttribute("href")));
+    const fill = rail.querySelector(".fill"); let raf = 0;
+    const upd = () => { raf = 0;
+      const y = innerHeight * 0.4; let k = -1;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) k = i; });
+      links.forEach((a, i) => { a.classList.toggle("on", i === k); a.classList.toggle("done", i < k); });
+      const d0 = links[0].querySelector("i").getBoundingClientRect(), dk = links[Math.max(k, 0)].querySelector("i").getBoundingClientRect(), o = rail.querySelector("ol").getBoundingClientRect();
+      fill.style.height = k < 0 ? "0px" : (dk.top + dk.height / 2 - o.top - 6) + "px";
+    };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    addEventListener("resize", upd); upd();
+  })();
+  rO.addEventListener("click", () => right("ours")); rS.addEventListener("click", () => right("steps"));
+
+
+
+  // ---- Fig. 7: three steps, captions appear in sync with the image
+  (function () {
+    const f7 = document.getElementById("f7"); if (!f7) return;
+    let st = 0, tm = 0, auto = true;
+    const DUR = { 1: 5200, 2: 6000, 3: 7000 };
+    const go = n => { st = n; f7.dataset.step = n; clearTimeout(tm); if (auto) tm = setTimeout(() => go(st % 3 + 1), DUR[st]); };
+    f7.querySelectorAll(".f7cap li").forEach(li => li.querySelector("button").addEventListener("click", () => { auto = false; f7.dataset.step = 0; void f7.offsetWidth; go(+li.dataset.s); }));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { f7.dataset.step = 3; return; }
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { go(1); o.disconnect(); } }, { threshold: 0.4 }).observe(f7);
+  })();
+
+  // ---- Overview (Fig. 2): element-by-element build
+  (() => {
+    const ov = document.getElementById("ov"), wrap = ov.parentElement;
+    const btns = [...document.querySelectorAll("#ovsteps button")];
+    const els = [...ov.querySelectorAll(".e")].map(e => ({ e, t: +e.dataset.t, tr: e.classList.contains("fly") || e.classList.contains("flash") }));
+    const ST = [0, 10.0, 14.3, 16.9], END = 19.6;
+    let raf = 0;
+    const mark = k => btns.forEach((b, i) => { b.classList.toggle("on", i === k); b.classList.toggle("seen", i < k); });
+    const jump = k => {
+      cancelAnimationFrame(raf); ov.classList.remove("run");
+      const lim = ST[k + 1] ?? 99;
+      els.forEach(o => o.e.classList.toggle("in", !o.tr && o.t < lim));
+      mark(k); if (k === 3) btns.forEach(b => { b.classList.remove("on"); b.classList.add("seen"); });
+      wrap.classList.add("done");
+    };
+    const play = () => {
+      cancelAnimationFrame(raf); wrap.classList.remove("done");
+      ov.classList.remove("run"); els.forEach(o => o.e.classList.remove("in")); void ov.offsetWidth; ov.classList.add("run");
+      const t0 = performance.now();
+      const step = now => {
+        const el = (now - t0) / 1000;
+        els.forEach(o => { if (o.t <= el && !o.e.classList.contains("in")) o.e.classList.add("in"); });
+        let k = 0; while (k < 3 && el >= ST[k + 1]) k++;
+        mark(k);
+        if (el < END) raf = requestAnimationFrame(step); else jump(3);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    btns.forEach((b, i) => b.addEventListener("click", () => jump(i)));
+    document.getElementById("ovreplay").addEventListener("click", play);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { jump(3); return; }
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { play(); o.disconnect(); } }, { threshold: 0.45 }).observe(ov);
+  })();
+
+  // ---- Fig. 1: play once when scrolled into view, replay on demand
+  const t1 = document.getElementById("t1"), t1w = t1.parentElement;
+  let t1timer = 0;
+  const playT1 = () => {
+    clearTimeout(t1timer); t1w.classList.remove("done");
+    t1.classList.add("reset"); t1.classList.remove("play"); void t1.offsetWidth; t1.classList.remove("reset");
+    requestAnimationFrame(() => requestAnimationFrame(() => { t1.classList.add("play"); t1timer = setTimeout(() => t1w.classList.add("done"), 9500); }));
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { playT1(); o.disconnect(); } }, { threshold: 0.35 }).observe(t1);
+  document.getElementById("t1replay").addEventListener("click", playT1);
+
+  // ---- Distract3D pipeline animation
+  const dsa = document.getElementById("dsa"), stepsB = dsa.querySelectorAll(".dsa-steps button");
+  const DUR = { 1: 2800, 2: 2800, 3: 3600, 4: 6000, 5: 8200 };
+  let step = 0, timer = null, paused = false, inView = false;
+  function countUp() {
+    dsa.querySelectorAll(".count b").forEach(b => {
+      const to = +b.dataset.to, dec = +(b.dataset.dec || 0), suf = b.dataset.suf || "", t0 = performance.now() + 2300;
+      const tick = now => {
+        const k = Math.min(1, Math.max(0, (now - t0) / 1600)), e = 1 - Math.pow(1 - k, 3);
+        b.textContent = (to * e).toFixed(dec) + suf;
+        if (k < 1 && +dsa.dataset.step === 5) requestAnimationFrame(tick);
+      };
+      b.textContent = "0" + suf; requestAnimationFrame(tick);
+    });
+  }
+  function go(n) {
+    clearTimeout(timer);
+    if (n === 1 || n < step) { dsa.dataset.step = "0"; void dsa.offsetWidth; }
+    step = n; dsa.dataset.step = String(n);
+    stepsB.forEach(b => { const on = +b.dataset.s === n; b.toggleAttribute("aria-current", false); if (on) b.setAttribute("aria-current", "step"); b.style.setProperty("--dur", DUR[b.dataset.s] + "ms"); const bar = b.querySelector(".bar"); bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; });
+    if (n === 5) countUp();
+    schedule();
+  }
+  function schedule() { clearTimeout(timer); if (!paused && inView) timer = setTimeout(() => go(step % 5 + 1), DUR[step]); }
+  stepsB.forEach(b => b.addEventListener("click", () => go(+b.dataset.s)));
+  const pb = document.getElementById("dsaPause");
+  pb.addEventListener("click", () => { paused = !paused; dsa.classList.toggle("paused", paused); pb.setAttribute("aria-pressed", paused); pb.textContent = paused ? "Play" : "Pause"; schedule(); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { paused = true; pb.textContent = "Play"; dsa.classList.add("paused"); }
+  new IntersectionObserver(es => { inView = es[0].isIntersecting; if (inView && step === 0) go(1); else schedule(); }, { threshold: 0.3 }).observe(dsa);
+
+  const cb = document.getElementById("copyBib");
+  cb.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(document.getElementById("bib").textContent); cb.textContent = "Copied"; }
+    catch (e) { cb.textContent = "Select the text above to copy"; }
+    setTimeout(() => (cb.textContent = "Copy BibTeX"), 2000);
+  });
+})();
+</script>
+
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const DISPLAY = {
+  milkcookie: ["MilkCookie", "RealX3D"], gearworks: ["GearWorks", "RealX3D"], limon: ["Limon", "RealX3D"],
+  patio_high: ["Patio-High", "NeRF On-the-go"], spot: ["Spot", "NeRF On-the-go"], tree: ["Tree", "NeRF On-the-go"],
+  yoda: ["Yoda", "RobustNeRF"], android: ["Android", "RobustNeRF"], statue: ["Statue", "RobustNeRF"]
+};
+const stage = document.getElementById("stage"), canvas = document.getElementById("pc");
+const overlay = document.getElementById("overlay"), overlayText = document.getElementById("overlayText");
+const divider = document.getElementById("divider"), handle = document.getElementById("handle");
+const divider1 = document.getElementById("divider1"), handle1 = document.getElementById("handle1");
+const labA = document.getElementById("labA");
+const labL = document.getElementById("labL"), labR = document.getElementById("labR");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // vertex colours are sRGB bytes: pass them through untouched
+renderer.setClearColor(0x000000, 0);
+const camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.01, 1000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.autoRotateSpeed = 0.9;
+const sceneD = new THREE.Scene(), sceneA = new THREE.Scene(), sceneB = new THREE.Scene();
+let base = "vgtw", mode = "split", split = 0.667, split1 = 0.333, cur = null, sizeMul = 1, meta = [], cache = new Map(), token = 0;
+let loaded = 0, loadingName = "";
+function showProgress() { if (!overlay.hidden && loadingName) overlayText.textContent = "Loading " + loadingName + "… " + (loaded / 1048576).toFixed(1) + " MB"; }
+
+async function fetchCloud(file) {
+  if (cache.has(file)) return cache.get(file);
+  const p = (async () => {
+    const res = await fetch(file);
+    if (!res.ok) throw new Error(file + ": HTTP " + res.status);
+    const counted = res.body.pipeThrough(new TransformStream({ transform(ch, c) { loaded += ch.byteLength; showProgress(); c.enqueue(ch); } }));
+    const buf = await new Response(counted.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    const dv = new DataView(buf), n = dv.getUint32(0, true);
+    const lo = [1, 2, 3].map(i => dv.getFloat32(i * 4, true)), hi = [4, 5, 6].map(i => dv.getFloat32(i * 4, true));
+    // planar, delta-coded: [low bytes x|y|z][high bytes x|y|z][rgb deltas r|g|b], each plane n bytes
+    const b = new Uint8Array(buf, 28), pos = new Float32Array(n * 3), col = new Uint8Array(n * 3);
+    for (let a = 0; a < 3; a++) {
+      const L = a * n, H = (3 + a) * n, k = (hi[a] - lo[a]) / 65535;
+      let acc = 0;
+      for (let i = 0; i < n; i++) { acc = (acc + (b[L + i] | (b[H + i] << 8))) & 65535; pos[i * 3 + a] = lo[a] + acc * k; }
+      const Cp = (6 + a) * n; let cc = 0;
+      for (let i = 0; i < n; i++) { cc = (cc + b[Cp + i]) & 255; col[i * 3 + a] = cc; }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(col, 3, true));
+    return g;
+  })();
+  cache.set(file, p);
+  return p;
+}
+
+function material(r) { return new THREE.PointsMaterial({ size: r * 0.0017 * sizeMul, vertexColors: true, sizeAttenuation: true }); }
+
+function resetView() {
+  if (!cur) return;
+  const v = cur.view, sc = v.scale;
+  camera.position.set(...v.pos); camera.up.set(...(v.up || [0, 1, 0]));
+  controls.target.set(...v.target);
+  camera.near = sc * 0.002; camera.far = sc * 40; camera.updateProjectionMatrix();
+  controls.minDistance = sc * 0.02; controls.maxDistance = sc * 6;
+  controls.update();
+}
+
+async function load(sc, keepView) {
+  const my = ++token; cur = sc;
+  const [name, ds] = DISPLAY[sc.scene] || [sc.scene, sc.dataset];
+  document.getElementById("vName").textContent = name;
+  document.getElementById("vMeta").textContent = ds + " · " + sc.ratio + "% distractor views · " + sc.inputs.length + " source views";
+  document.getElementById("vWarn").hidden = ds !== "RobustNeRF";
+  document.querySelectorAll("#scenes .sc").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === sc.id));
+  const inp = document.getElementById("inputs");
+  const nd = sc.inputs.filter(x => x.distractor).length;
+  inp.innerHTML = '<span class="lab">Inputs<b>' + nd + ' with distractors</b></span>' +
+    sc.inputs.map((x, i) => '<figure class="' + (x.distractor ? "dis" : "") + '"><img src="' + x.img + '" alt="Input view ' + (i + 1) + (x.distractor ? ", contains distractors" : "") + '"></figure>').join("");
+  overlay.hidden = false; loaded = 0; loadingName = name; overlayText.textContent = "Loading " + name + "…";
+  try {
+    const [gd, ga, gb] = await Promise.all([fetchCloud(sc.files.da3.file), fetchCloud(sc.files[base].file), fetchCloud(sc.files.ours.file)]);
+    if (my !== token) return;
+    sceneD.clear(); sceneA.clear(); sceneB.clear();
+    sceneD.add(new THREE.Points(gd, material(sc.view.scale)));
+    sceneA.add(new THREE.Points(ga, material(sc.view.scale)));
+    sceneB.add(new THREE.Points(gb, material(sc.view.scale)));
+    if (!keepView) resetView();
+    overlay.hidden = true;
+  } catch (e) {
+    overlayText.textContent = "Could not load this scene (" + e.message + "). Try another scene or reload.";
+  }
+}
+
+function setMode(m) {
+  mode = m;
+  [["mSplit", "split"], ["mDa3", "da3"], ["mBase", "base"], ["mOurs", "ours"]].forEach(([id, k]) => document.getElementById(id).setAttribute("aria-pressed", k === m));
+  divider.hidden = divider1.hidden = m !== "split";
+  labA.style.opacity = m === "split" || m === "da3" ? 1 : 0;
+  labL.style.opacity = m === "split" || m === "base" ? 1 : 0;
+  labR.style.opacity = m === "split" || m === "ours" ? 1 : 0;
+  placeLabels();
+}
+document.getElementById("mSplit").onclick = () => setMode("split");
+document.getElementById("mBase").onclick = () => setMode("base");
+document.getElementById("mDa3").onclick = () => setMode("da3");
+document.getElementById("mOurs").onclick = () => setMode("ours");
+document.getElementById("reset").onclick = resetView;
+const spin = document.getElementById("spin");
+spin.onclick = () => { controls.autoRotate = !controls.autoRotate; spin.setAttribute("aria-pressed", controls.autoRotate); spin.textContent = controls.autoRotate ? "Stop" : "Rotate"; };
+document.getElementById("psize").addEventListener("input", e => {
+  sizeMul = +e.target.value;
+  [sceneD, sceneA, sceneB].forEach(s => s.children.forEach(p => { p.material.size = cur.view.scale * 0.0017 * sizeMul; }));
+});
+
+function placeLabels() {
+  const w = stage.clientWidth || 1;
+  labL.style.left = (mode === "split" ? (split1 + split) / 2 * 100 : 50) + "%";
+  labL.classList.remove("narrow");
+  if (mode !== "split") return;
+  const m = labL.getBoundingClientRect(), a = labA.getBoundingClientRect(), r = labR.getBoundingClientRect();
+  labL.classList.toggle("narrow", m.left < a.right + 4 || m.right > r.left - 4 || m.width > (split - split1) * w);
+}
+function setSplit(x) { split = Math.min(0.99, Math.max(0.03, x)); if (split1 > split - 0.02) split1 = split - 0.02; divider.style.left = (split * 100) + "%"; divider1.style.left = (split1 * 100) + "%"; placeLabels(); }
+function setSplit1(x) { split1 = Math.max(0.01, Math.min(0.97, x)); if (split < split1 + 0.02) split = split1 + 0.02; divider.style.left = (split * 100) + "%"; divider1.style.left = (split1 * 100) + "%"; placeLabels(); }
+[[handle, () => split, setSplit], [handle1, () => split1, setSplit1]].forEach(([h, get, set]) => {
+  h.addEventListener("pointerdown", e => {
+    h.setPointerCapture(e.pointerId);
+    const move = ev => { const r = stage.getBoundingClientRect(); set((ev.clientX - r.left) / r.width); };
+    const up = () => { h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); };
+    h.addEventListener("pointermove", move); h.addEventListener("pointerup", up);
+    e.stopPropagation();
+  });
+  h.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { set(get() - 0.03); e.preventDefault(); }
+    if (e.key === "ArrowRight") { set(get() + 0.03); e.preventDefault(); }
+  });
+});
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(() => { resize(); placeLabels(); }).observe(stage);
+
+let visible = true;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+renderer.setAnimationLoop(() => {
+  if (!visible) return;
+  controls.update();
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setScissorTest(true);
+  if (mode === "split") {
+    const s1 = Math.round(w * split1), sx = Math.round(w * split);
+    renderer.setViewport(0, 0, w, h);
+    renderer.setScissor(0, 0, s1, h); renderer.render(sceneD, camera);
+    renderer.setScissor(s1, 0, sx - s1, h); renderer.render(sceneA, camera);
+    renderer.setScissor(sx, 0, w - sx, h); renderer.render(sceneB, camera);
+  } else {
+    renderer.setViewport(0, 0, w, h); renderer.setScissor(0, 0, w, h);
+    renderer.render(mode === "da3" ? sceneD : mode === "base" ? sceneA : sceneB, camera);
+  }
+});
+
+// scene picker
+const res = await fetch("pc/scenes.json");
+meta = await res.json();
+const groups = {};
+meta.forEach(s => { const ds = (DISPLAY[s.scene] || [0, s.dataset])[1]; (groups[ds] = groups[ds] || []).push(s); });
+Object.values(groups).forEach(l => l.sort((a, b) => a.ratio - b.ratio));
+document.getElementById("scenes").innerHTML = Object.entries(groups).map(([ds, list]) =>
+  '<div class="grp"><span class="gt">' + ds + '</span><div class="row">' + list.map(s => {
+    const thumb = (s.inputs.find(x => x.distractor) || s.inputs[0]).img;
+    return '<button class="sc" data-id="' + s.id + '" aria-pressed="false"><img src="' + thumb + '" alt=""><span>' + DISPLAY[s.scene][0] + '<em>D' + s.ratio + '</em></span></button>';
+  }).join("") + '</div></div>').join("");
+document.querySelectorAll("#scenes .sc").forEach(b => b.addEventListener("click", () => load(meta.find(s => s.id === b.dataset.id))));
+setSplit1(1 / 3); setSplit(2 / 3); setMode("split"); resize();
+const qs = new URLSearchParams(location.search);
+const want = qs.get("scene") || "limon";
+load(meta.find(s => s.scene === want) || meta[0]);
+
+// ================= synchronized three-panel viewers (alternative approaches) =================
+const altMeta = await (await fetch("pc/alt.json")).json();
+const NEED = { img: "Input: images only", mask: "Input: images + distractor masks", pose: "Input: images + camera poses", none: "Input: images" };
+const NEEDS = { img: "images only", mask: "images + masks", pose: "images + poses", none: "images" };
+const PANELS = {
+  dyn: { scenes: ["milkcookie", "tree", "yoda"].map(k => meta.find(s => s.scene === k)),
+    methods: [["easi3r", "Easi3R", "none"], ["vggt4d", "VGGT4D", "none"], ["ours", "DiFF3R (Ours)", "img"]],
+    note: "Easi3R and VGGT4D show their static points with no further filtering; DiFF3R is unfiltered. Baselines are registered to the shared frame with a trimmed similarity ICP. Every panel shows a uniform 0.6M-point subset, DiFF3R included." },
+  inp: { scenes: altMeta, methods: [["mvinp", "MVInpainter + DA3", "mask"], ["freeinp", "FreeInpaint", "mask"], ["ours", "DiFF3R (Ours)", "img"]], masks: true,
+    note: "MVInpainter (seed 42) is reconstructed with DA3 from the inpainted images; FreeInpaint is unprojected from its own depth and cameras. Insets: the distractor masks both methods receive, which DiFF3R never sees. Registered per pixel on unmasked regions; every panel shows a uniform 0.6M-point subset." },
+  gs: { scenes: altMeta, methods: [["spotless", "SpotLessSplats", "pose", "806 s / group"], ["desplat", "DeSplat", "pose", "325 s / group"], ["ours", "DiFF3R (Ours)", "img", "25 s / group"]], frusta: true, back: 1.25,
+    note: "3DGS point maps are unprojected from the depth each method renders at the ten source cameras (alpha > 1e-8). Teal frustums: the source cameras both methods are given. Registered per pixel on unmasked regions; every panel shows a uniform 0.6M-point subset." }
+};
+const thin = new Map();
+function thinTo(g, nb, key) {
+  const n = g.attributes.position.count, step = n / nb; if (step <= 1.02) return g;
+  const k = key + "@" + nb; if (thin.has(k)) return thin.get(k);
+  const idx = new Uint32Array(Math.floor(n / step)); for (let j = 0; j < idx.length; j++) idx[j] = Math.floor(j * step);
+  const t = new THREE.BufferGeometry(); t.setAttribute("position", g.attributes.position); t.setAttribute("color", g.attributes.color); t.setIndex(new THREE.BufferAttribute(idx, 1));
+  thin.set(k, t); return t;
+}
+function frusta(cams, size) {
+  const pts = [];
+  const a = 0.75, f = 1;
+  cams.forEach(c => {
+    const R = c.R, C = new THREE.Vector3(...c.c);
+    const v = (x, y, z) => new THREE.Vector3(R[0][0] * x + R[0][1] * y + R[0][2] * z, R[1][0] * x + R[1][1] * y + R[1][2] * z, R[2][0] * x + R[2][1] * y + R[2][2] * z).multiplyScalar(size).add(C);
+    const w = 0.5 / (c.f || 0.9), h = w * 336 / 504;
+    // GL camera looks along -z
+    const q = [v(-w, -h, -f), v(w, -h, -f), v(w, h, -f), v(-w, h, -f)];
+    q.forEach((p, i) => { pts.push(C, p, p, q[(i + 1) % 4]); });
+    pts.push(q[3], v(0, h * 1.5, -f), v(0, h * 1.5, -f), q[2]);
+  });
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  return new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x17a3a3 }));
+}
+function makeSync(root, P) {
+  const stage = root.querySelector(".stage"), canvas = stage.querySelector("canvas"), labs = stage.querySelector(".alabs");
+  const ov = stage.querySelector(".overlay"), ovt = ov.querySelector("span");
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.outputColorSpace = THREE.LinearSRGBColorSpace; r.setClearColor(0x000000, 0);
+  const cam = new THREE.PerspectiveCamera(45, 1, 0.01, 1000), ctl = new OrbitControls(cam, canvas); ctl.enableDamping = true; ctl.dampingFactor = 0.08;
+  const sc3 = [new THREE.Scene(), new THREE.Scene(), new THREE.Scene()];
+  let cur = null, tok = 0, size = 1, started = false, vis = false;
+  const stacked = () => stage.clientWidth < 640;
+  const asp = () => { const w = stage.clientWidth, h = stage.clientHeight; return stacked() ? w / (h / 3) : (w / 3) / h; };
+  function reset() {
+    if (!cur) return; const v = cur.view, s = v.scale, tg = new THREE.Vector3(...v.target), ps = new THREE.Vector3(...v.pos);
+    const k = Math.pow(Math.max(1, (16 / 9) / asp()), 0.75) * (P.back || 1);
+    ps.sub(tg).multiplyScalar(k).add(tg);
+    cam.position.copy(ps); cam.up.set(...(v.up || [0, 1, 0])); ctl.target.copy(tg);
+    cam.near = s * 0.002; cam.far = s * 40; ctl.minDistance = s * 0.02; ctl.maxDistance = s * 8; cam.aspect = asp(); cam.updateProjectionMatrix(); ctl.update();
+  }
+  function placeLabs() {
+    const st = stacked();
+    labs.innerHTML = P.methods.map(([k, name, need, rt], i) => {
+      const mark = k === "ours" ? '<svg class="mark ours"><use href="#wand"/></svg>' : '<svg class="mark da3"><use href="#cube"/></svg>';
+      const pos = st ? 'left:8px;transform:none;top:' + (i * 100 / 3 + 1) + '%' : 'left:' + ((i + 0.5) * 100 / 3) + '%';
+      const ins = P.masks && need === "mask" && cur ? '<div class="minsets" style="' + (st ? 'right:8px;top:calc(' + ((i + 1) * 100 / 3) + '% - 34px);justify-content:flex-end;width:60%' : 'left:' + (i * 100 / 3 + 1.2) + '%;bottom:44px;width:30%') + '"><span>Masks given</span>' + cur.inputs.filter(x => x.mask).map(x => '<img src="' + x.mask + '" alt="">').slice(0, st ? 5 : 8).join("") + '</div>' : '';
+      return '<span class="vlabel' + (k === "ours" ? " ours" : "") + '" style="' + pos + '"><span class="nm">' + mark + name + '</span><span class="need ' + need + '">' + (st ? NEEDS : NEED)[need] + (rt ? ' · ' + (st ? rt.replace(' / group', '') : rt) : '') + '</span></span>' + ins;
+    }).join("") + [1, 2].map(i => st ? '<span class="sepl" style="left:0;right:0;height:1px;top:' + (i * 100 / 3) + '%"></span>' : '<span class="sepl" style="top:0;bottom:0;width:1px;left:' + (i * 100 / 3) + '%"></span>').join("");
+  }
+  async function load(s, keep) {
+    const my = ++tok; cur = s;
+    const [nm, ds] = s.name ? [s.name, "RealX3D"] : (DISPLAY[s.scene] || [s.scene, s.dataset]);
+    root.querySelector(".scene-name").textContent = nm;
+    root.querySelector(".scene-meta").textContent = ds + " · " + s.ratio + "% distractor views · 10 source views";
+    root.querySelectorAll(".ascenes .sc").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === s.id));
+    const nd = s.inputs.filter(x => x.distractor).length;
+    root.querySelector(".inputs").innerHTML = '<span class="lab">Inputs<b>' + nd + ' with distractors</b></span>' + s.inputs.map((x, i) => '<figure class="' + (x.distractor ? "dis" : "") + '"><img src="' + x.img + '" alt="Input view ' + (i + 1) + '" loading="lazy"></figure>').join("");
+    placeLabs();
+    ov.hidden = false; ovt.textContent = "Loading " + nm + "…";
+    try {
+      let gs = await Promise.all(P.methods.map(([k]) => fetchCloud(s.files[k].file)));
+      if (my !== tok) return;
+      const nb = Math.max(...gs.slice(0, 2).map(g => g.attributes.position.count));
+      gs = gs.map((g, i) => P.methods[i][0] === "ours" ? thinTo(g, nb, s.files.ours.file) : g);
+      gs.forEach((g, i) => {
+        sc3[i].clear(); const m = material(s.view.scale); m.size = s.view.scale * 0.0022 * size; sc3[i].add(new THREE.Points(g, m));
+        if (P.frusta && s.cams && P.methods[i][2] === "pose") sc3[i].add(frusta(s.cams, s.view.scale * 0.035));
+      });
+      if (!keep) reset(); ov.hidden = true;
+    } catch (e) { ovt.textContent = "Could not load this scene (" + e.message + ")."; }
+  }
+  const el = root.querySelector(".ascenes");
+  el.innerHTML = '<div class="grp"><span class="gt">' + (P.scenes[0].name ? "RealX3D · supplementary samples" : "60% distractor views · supplementary samples") + '</span><div class="row">' + P.scenes.map(s => {
+    const nm = s.name || DISPLAY[s.scene][0], ds = s.name ? "" : (DISPLAY[s.scene][1] + " · ");
+    const th = (s.inputs.find(x => x.distractor) || s.inputs[0]).img;
+    return '<button class="sc" data-id="' + s.id + '" aria-pressed="false"><img src="' + th + '" alt="" loading="lazy"><span>' + nm + '<em>D' + s.ratio + '</em></span></button>';
+  }).join("") + '</div></div>';
+  el.querySelectorAll(".sc").forEach(b => b.addEventListener("click", () => load(P.scenes.find(s => s.id === b.dataset.id))));
+  root.querySelector(".vnote").textContent = P.note;
+  root.querySelector(".ares").onclick = reset;
+  root.querySelector(".asz").addEventListener("input", e => { size = +e.target.value; sc3.forEach(S => S.children.forEach(p => { if (p.isPoints) p.material.size = cur.view.scale * 0.0022 * size; })); });
+  const rs = () => { r.setSize(stage.clientWidth, stage.clientHeight, false); cam.aspect = asp(); cam.updateProjectionMatrix(); placeLabs(); };
+  new ResizeObserver(rs).observe(stage);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !started) { started = true; load(P.scenes[P.start || 0]); } }, { rootMargin: "200px" }).observe(stage);
+  r.setAnimationLoop(() => {
+    if (!vis) return; ctl.update();
+    const w = stage.clientWidth, h = stage.clientHeight, st = stacked(); r.setScissorTest(true);
+    for (let i = 0; i < 3; i++) {
+      let x, y, pw, ph;
+      if (st) { ph = Math.round(h / 3); pw = w; x = 0; y = h - (i + 1) * ph; } else { pw = Math.round(w / 3); ph = h; x = i * pw; y = 0; }
+      r.setViewport(x, y, pw, ph); r.setScissor(x, y, pw, ph); r.render(sc3[i], cam);
+    }
+  });
+  rs();
+}
+PANELS.inp.start = 2; PANELS.gs.start = 1;
+document.querySelectorAll(".viewer.alt[data-panel]").forEach(el => makeSync(el, PANELS[el.dataset.panel]));
+</script>
+
+</html>

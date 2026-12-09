@@ -1,0 +1,1199 @@
+[
+ {
+  "id": "repair__milkcookie__repair_f93ef13e36__d060",
+  "scene": "milkcookie",
+  "dataset": "realx3d",
+  "ratio": 60,
+  "camera": [
+   0,
+   0,
+   6.598467526311071
+  ],
+  "radius": 2.639387010524428,
+  "ours_decode": "source10",
+  "units": "meters",
+  "files": {
+   "da3": {
+    "file": "pc/milkcookie_da3.wasm",
+    "shown": 1659667,
+    "total": 1679934,
+    "kept_in_box": 0.9879358355744928,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/milkcookie_ours.wasm",
+    "shown": 1676087,
+    "total": 1679934,
+    "kept_in_box": 0.9977100290844759,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/milkcookie_vgtw.wasm",
+    "shown": 857336,
+    "total": 857362,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/milkcookie_easi3r.wasm",
+    "shown": 600000,
+    "total": 1632208,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/milkcookie_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1741068,
+    "enc": "delta16"
+   },
+   "mvinp": {
+    "file": "pc/milkcookie_mvinp.wasm",
+    "shown": 600000,
+    "total": 1693440,
+    "enc": "delta16"
+   },
+   "freeinp": {
+    "file": "pc/milkcookie_freeinp.wasm",
+    "shown": 600000,
+    "total": 1693440,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/milkcookie_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/milkcookie_01.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/milkcookie_02.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/milkcookie_03.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/milkcookie_04.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/milkcookie_05.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/milkcookie_06.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/milkcookie_07.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/milkcookie_08.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/milkcookie_09.jpg",
+    "distractor": false
+   }
+  ],
+  "view": {
+   "target": [
+    0.0269,
+    -0.0154,
+    0.0043
+   ],
+   "pos": [
+    0.026876944845124928,
+    -0.015391477314678381,
+    4.243924035434871
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 4.451216259109519
+  },
+  "align": {
+   "ours_to_da3_scale": 1.0445787715265527,
+   "median_resid_before": 0.08308266648726229,
+   "median_resid_after": 0.01667453258572559,
+   "vgtw_icp": {
+    "scale": 0.9865119929816127,
+    "nn_median_before": 0.008166201422221039,
+    "nn_median_after": 0.0018560877290844594
+   },
+   "easi3r_icp": {
+    "scale": 0.9921044170705029,
+    "nn_median_before": 0.010159280182550237,
+    "nn_median_after": 0.004400521891488023
+   },
+   "vggt4d_icp": {
+    "scale": 0.9832412031239857,
+    "nn_median_before": 0.007139824873286242,
+    "nn_median_after": 0.002525764559896033
+   },
+   "inpaint": {
+    "da3_raw_icp_after": 0.0017717105449231915
+   }
+  }
+ },
+ {
+  "id": "repair__gearworks__repair_c97c9ad684__d040",
+  "scene": "gearworks",
+  "dataset": "realx3d",
+  "ratio": 40,
+  "camera": [
+   0,
+   0,
+   6.559173790212384
+  ],
+  "radius": 2.6236695160849535,
+  "ours_decode": "source10",
+  "units": "meters",
+  "files": {
+   "da3": {
+    "file": "pc/gearworks_da3.wasm",
+    "shown": 1686005,
+    "total": 1690736,
+    "kept_in_box": 0.9972018103358538,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/gearworks_ours.wasm",
+    "shown": 1686369,
+    "total": 1690736,
+    "kept_in_box": 0.9974171011914338,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/gearworks_vgtw.wasm",
+    "shown": 840744,
+    "total": 843006,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/gearworks_easi3r.wasm",
+    "shown": 600000,
+    "total": 1596735,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/gearworks_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1779358,
+    "enc": "delta16"
+   },
+   "mvinp": {
+    "file": "pc/gearworks_mvinp.wasm",
+    "shown": 600000,
+    "total": 1693440,
+    "enc": "delta16"
+   },
+   "freeinp": {
+    "file": "pc/gearworks_freeinp.wasm",
+    "shown": 600000,
+    "total": 1693440,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/gearworks_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/gearworks_01.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/gearworks_02.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/gearworks_03.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/gearworks_04.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/gearworks_05.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/gearworks_06.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/gearworks_07.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/gearworks_08.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/gearworks_09.jpg",
+    "distractor": true
+   }
+  ],
+  "view": {
+   "target": [
+    -0.0043,
+    0.0141,
+    0.0132
+   ],
+   "pos": [
+    -0.0042668848677287485,
+    0.014131720613412835,
+    4.816153938183405
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 5.112344737848241
+  },
+  "align": {
+   "ours_to_da3_scale": 0.9970525845164344,
+   "median_resid_before": 0.01568254971967442,
+   "median_resid_after": 0.006182590396247147,
+   "vgtw_icp": {
+    "scale": 1.022530900364482,
+    "nn_median_before": 0.008011433243228628,
+    "nn_median_after": 0.0030461914825532918
+   },
+   "easi3r_icp": {
+    "scale": 0.9759889589065838,
+    "nn_median_before": 0.007966610848041223,
+    "nn_median_after": 0.0029019475722411236
+   },
+   "vggt4d_icp": {
+    "scale": 1.0219298294632868,
+    "nn_median_before": 0.007894054172759095,
+    "nn_median_after": 0.0033876220123075134
+   },
+   "inpaint": {
+    "da3_raw_icp_after": 0.0017547952924089072
+   }
+  }
+ },
+ {
+  "id": "random_d20__limon__random01__d020",
+  "scene": "limon",
+  "dataset": "realx3d",
+  "ratio": 20,
+  "camera": [
+   0,
+   0,
+   6.167465344051354
+  ],
+  "radius": 2.4669861376205415,
+  "ours_decode": "source10",
+  "units": "meters",
+  "files": {
+   "da3": {
+    "file": "pc/limon_da3.wasm",
+    "shown": 1675372,
+    "total": 1683015,
+    "kept_in_box": 0.9954587451686409,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/limon_ours.wasm",
+    "shown": 1674986,
+    "total": 1683015,
+    "kept_in_box": 0.9952293948657618,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/limon_vgtw.wasm",
+    "shown": 901275,
+    "total": 902307,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/limon_easi3r.wasm",
+    "shown": 600000,
+    "total": 965371,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/limon_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1738130,
+    "enc": "delta16"
+   },
+   "mvinp": {
+    "file": "pc/limon_mvinp.wasm",
+    "shown": 600000,
+    "total": 1693440,
+    "enc": "delta16"
+   },
+   "freeinp": {
+    "file": "pc/limon_freeinp.wasm",
+    "shown": 600000,
+    "total": 1693440,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/limon_00.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/limon_01.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/limon_02.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/limon_03.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/limon_04.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/limon_05.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/limon_06.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/limon_07.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/limon_08.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/limon_09.jpg",
+    "distractor": false
+   }
+  ],
+  "view": {
+   "target": [
+    -0.1085,
+    -0.0522,
+    -0.025
+   ],
+   "pos": [
+    -0.10847204395296206,
+    -0.05223222148039164,
+    4.163289245528876
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 4.525739614272657
+  },
+  "align": {
+   "ours_to_da3_scale": 0.9933069577256138,
+   "median_resid_before": 0.019445693511453303,
+   "median_resid_after": 0.005452032951449257,
+   "vgtw_icp": {
+    "scale": 0.9867801352732487,
+    "nn_median_before": 0.004426286500786127,
+    "nn_median_after": 0.0017118098777067288
+   },
+   "easi3r_icp": {
+    "scale": 0.9357827765352115,
+    "nn_median_before": 0.01738529855478188,
+    "nn_median_after": 0.005086523825366213
+   },
+   "vggt4d_icp": {
+    "scale": 0.976823752443223,
+    "nn_median_before": 0.007035077478674084,
+    "nn_median_after": 0.0019757962963057084
+   },
+   "inpaint": {
+    "da3_raw_icp_after": 0.0015445587432867034
+   }
+  }
+ },
+ {
+  "id": "patio_high__ur00__d040",
+  "scene": "patio_high",
+  "dataset": "onthego",
+  "ratio": 40,
+  "camera": [
+   0,
+   0,
+   48.43954390633528
+  ],
+  "radius": 19.375817562534113,
+  "ours_decode": "source10",
+  "units": "arbitrary scene units; not meters",
+  "files": {
+   "da3": {
+    "file": "pc/patio_high_da3.wasm",
+    "shown": 1841847,
+    "total": 1856196,
+    "kept_in_box": 0.9922696741076912,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/patio_high_ours.wasm",
+    "shown": 1841003,
+    "total": 1856196,
+    "kept_in_box": 0.9918149807455678,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/patio_high_vgtw.wasm",
+    "shown": 999186,
+    "total": 999186,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/patio_high_easi3r.wasm",
+    "shown": 600000,
+    "total": 1800629,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/patio_high_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1915696,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/patio_high_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/patio_high_01.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/patio_high_02.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/patio_high_03.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/patio_high_04.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/patio_high_05.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/patio_high_06.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/patio_high_07.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/patio_high_08.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/patio_high_09.jpg",
+    "distractor": false
+   }
+  ],
+  "view": {
+   "target": [
+    -0.0127,
+    -0.0201,
+    -0.0925
+   ],
+   "pos": [
+    -0.012705745829446613,
+    -0.020098124103760107,
+    11.03249035249173
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 16.755718400063344
+  },
+  "align": {
+   "ours_to_da3_scale": 1.0012845071530618,
+   "median_resid_before": 0.07140662412185203,
+   "median_resid_after": 0.01874202296098977,
+   "vgtw_icp": {
+    "scale": 0.9780130479780751,
+    "nn_median_before": 0.005084563287293178,
+    "nn_median_after": 0.0006515303157205648
+   },
+   "easi3r_icp": {
+    "scale": 0.9981712414386651,
+    "nn_median_before": 0.0024936002904992886,
+    "nn_median_after": 0.0013360055383590747
+   },
+   "vggt4d_icp": {
+    "scale": 0.9913155003432753,
+    "nn_median_before": 0.003397384508020754,
+    "nn_median_after": 0.0010487294437691098
+   }
+  }
+ },
+ {
+  "id": "spot__c00__d020",
+  "scene": "spot",
+  "dataset": "onthego",
+  "ratio": 20,
+  "camera": [
+   0,
+   0,
+   10.063631017029673
+  ],
+  "radius": 4.025452406811869,
+  "ours_decode": "source10",
+  "units": "arbitrary scene units; not meters",
+  "files": {
+   "da3": {
+    "file": "pc/spot_da3.wasm",
+    "shown": 1823841,
+    "total": 1854450,
+    "kept_in_box": 0.9834942975006067,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/spot_ours.wasm",
+    "shown": 1829704,
+    "total": 1854450,
+    "kept_in_box": 0.9866558817978376,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/spot_vgtw.wasm",
+    "shown": 1010575,
+    "total": 1010575,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/spot_easi3r.wasm",
+    "shown": 600000,
+    "total": 1162074,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/spot_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1550761,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/spot_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_01.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/spot_02.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_03.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_04.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_05.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_06.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_07.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_08.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/spot_09.jpg",
+    "distractor": true
+   }
+  ],
+  "view": {
+   "target": [
+    -0.0497,
+    0.0941,
+    0.0309
+   ],
+   "pos": [
+    -0.04974703436231742,
+    -3.9588117180285627,
+    4.860976310697719
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 6.25157735742738
+  },
+  "align": {
+   "ours_to_da3_scale": 1.0117373473333915,
+   "median_resid_before": 0.044973536187911375,
+   "median_resid_after": 0.031004746918839206,
+   "vgtw_icp": {
+    "scale": 0.991609253949123,
+    "nn_median_before": 0.01781100285377985,
+    "nn_median_after": 0.0021700325361119
+   },
+   "easi3r_icp": {
+    "scale": 0.9999889266046379,
+    "nn_median_before": 0.003858503389040912,
+    "nn_median_after": 0.0023108837522655425
+   },
+   "vggt4d_icp": {
+    "scale": 0.9947764328442564,
+    "nn_median_before": 0.014917378429349086,
+    "nn_median_after": 0.0026537312786568167
+   }
+  }
+ },
+ {
+  "id": "tree__r01__d060",
+  "scene": "tree",
+  "dataset": "onthego",
+  "ratio": 60,
+  "camera": [
+   0,
+   0,
+   86.94573418370686
+  ],
+  "radius": 34.77829367348274,
+  "ours_decode": "source10",
+  "units": "arbitrary scene units; not meters",
+  "files": {
+   "da3": {
+    "file": "pc/tree_da3.wasm",
+    "shown": 1837758,
+    "total": 1854750,
+    "kept_in_box": 0.990838657501011,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/tree_ours.wasm",
+    "shown": 1835704,
+    "total": 1854750,
+    "kept_in_box": 0.9897312306240733,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/tree_vgtw.wasm",
+    "shown": 1004381,
+    "total": 1004381,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/tree_easi3r.wasm",
+    "shown": 600000,
+    "total": 1842517,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/tree_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1785569,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/tree_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/tree_01.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/tree_02.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/tree_03.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/tree_04.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/tree_05.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/tree_06.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/tree_07.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/tree_08.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/tree_09.jpg",
+    "distractor": false
+   }
+  ],
+  "view": {
+   "target": [
+    0.1838,
+    0.1163,
+    -0.1886
+   ],
+   "pos": [
+    0.18377351334284994,
+    0.11628084202386993,
+    18.932863441538924
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 37.36048126118596
+  },
+  "align": {
+   "ours_to_da3_scale": 0.9773071859884941,
+   "median_resid_before": 0.07582212680894437,
+   "median_resid_after": 0.07251474695484927,
+   "vgtw_icp": {
+    "scale": 0.9997619050855113,
+    "nn_median_before": 0.0013883633971407566,
+    "nn_median_after": 0.0004942785416574094
+   },
+   "easi3r_icp": {
+    "scale": 0.995234157303711,
+    "nn_median_before": 0.009498562522669564,
+    "nn_median_after": 0.004176331908299437
+   },
+   "vggt4d_icp": {
+    "scale": 0.9960881500075277,
+    "nn_median_before": 0.004829805282970597,
+    "nn_median_after": 0.001021570865572719
+   }
+  }
+ },
+ {
+  "id": "yoda__g02__d060_frame20_to21",
+  "scene": "yoda",
+  "dataset": "robustnerf",
+  "ratio": 60,
+  "camera": [
+   0,
+   0,
+   40.35154954097757
+  ],
+  "radius": 16.14061981639103,
+  "ours_decode": "source10",
+  "units": "arbitrary scene units; not meters",
+  "files": {
+   "da3": {
+    "file": "pc/yoda_da3.wasm",
+    "shown": 2519006,
+    "total": 2540160,
+    "kept_in_box": 0.9916721781305115,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/yoda_ours.wasm",
+    "shown": 2538202,
+    "total": 2540160,
+    "kept_in_box": 0.9992291824137062,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/yoda_vgtw.wasm",
+    "shown": 1329411,
+    "total": 1329426,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/yoda_easi3r.wasm",
+    "shown": 600000,
+    "total": 1446676,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/yoda_vggt4d.wasm",
+    "shown": 600000,
+    "total": 2561972,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/yoda_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/yoda_01.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/yoda_02.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/yoda_03.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/yoda_04.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/yoda_05.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/yoda_06.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/yoda_07.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/yoda_08.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/yoda_09.jpg",
+    "distractor": true
+   }
+  ],
+  "view": {
+   "target": [
+    0.1765,
+    0.0469,
+    -0.1931
+   ],
+   "pos": [
+    0.1764756230675392,
+    -4.215104105086325,
+    11.516706092604087
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 19.712978912238878
+  },
+  "align": {
+   "ours_to_da3_scale": 1.063472281689009,
+   "median_resid_before": 0.5622689728825427,
+   "median_resid_after": 0.2044313202602343,
+   "vgtw_icp": {
+    "scale": 0.9939144972180963,
+    "nn_median_before": 0.004474274163930755,
+    "nn_median_after": 0.00093459425761832
+   },
+   "easi3r_icp": {
+    "scale": 0.9735346774982772,
+    "nn_median_before": 0.019156280653198986,
+    "nn_median_after": 0.005596929751156239
+   },
+   "vggt4d_icp": {
+    "scale": 0.983863018328779,
+    "nn_median_before": 0.0030497308370691133,
+    "nn_median_after": 0.0017018949608262758
+   }
+  }
+ },
+ {
+  "id": "android__g13__d020",
+  "scene": "android",
+  "dataset": "robustnerf",
+  "ratio": 20,
+  "camera": [
+   0,
+   0,
+   23.510763681077073
+  ],
+  "radius": 9.40430547243083,
+  "ours_decode": "joint11",
+  "units": "arbitrary scene units; not meters",
+  "files": {
+   "da3": {
+    "file": "pc/android_da3.wasm",
+    "shown": 1884079,
+    "total": 1905120,
+    "kept_in_box": 0.988955551356345,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/android_ours.wasm",
+    "shown": 1882035,
+    "total": 1905120,
+    "kept_in_box": 0.9878826530612245,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/android_vgtw.wasm",
+    "shown": 1015332,
+    "total": 1015332,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/android_easi3r.wasm",
+    "shown": 600000,
+    "total": 1768948,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/android_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1989451,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/android_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/android_01.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/android_02.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/android_03.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/android_04.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/android_05.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/android_06.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/android_07.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/android_08.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/android_09.jpg",
+    "distractor": false
+   }
+  ],
+  "view": {
+   "target": [
+    -0.0327,
+    -0.0744,
+    -0.0882
+   ],
+   "pos": [
+    -0.03266768984839352,
+    2.931229757468033,
+    6.357475829418715
+   ],
+   "up": [
+    0.0,
+    1.0,
+    0
+   ],
+   "scale": 10.801489897084833
+  },
+  "align": {
+   "ours_to_da3_scale": 1.0176635785961492,
+   "median_resid_before": 0.04840256033609043,
+   "median_resid_after": 0.03601670673639738,
+   "vgtw_icp": {
+    "scale": 0.9970289509291562,
+    "nn_median_before": 0.0013057341638332426,
+    "nn_median_after": 0.0008927202359762251
+   },
+   "easi3r_icp": {
+    "scale": 1.017510427287033,
+    "nn_median_before": 0.004119644894997347,
+    "nn_median_after": 0.0019034041347994826
+   },
+   "vggt4d_icp": {
+    "scale": 0.9960177789590402,
+    "nn_median_before": 0.004365932794218451,
+    "nn_median_after": 0.0012949325034057628
+   }
+  }
+ },
+ {
+  "id": "statue__g02__d040",
+  "scene": "statue",
+  "dataset": "robustnerf",
+  "ratio": 40,
+  "camera": [
+   0,
+   0,
+   70.99222548416469
+  ],
+  "radius": 28.39689019366588,
+  "ours_decode": "joint11",
+  "units": "arbitrary scene units; not meters",
+  "files": {
+   "da3": {
+    "file": "pc/statue_da3.wasm",
+    "shown": 1888362,
+    "total": 1905120,
+    "kept_in_box": 0.9912037037037037,
+    "enc": "delta16"
+   },
+   "ours": {
+    "file": "pc/statue_ours.wasm",
+    "shown": 1888024,
+    "total": 1905120,
+    "kept_in_box": 0.9910262870580331,
+    "enc": "delta16"
+   },
+   "vgtw": {
+    "file": "pc/statue_vgtw.wasm",
+    "shown": 1023818,
+    "total": 1023818,
+    "enc": "delta16"
+   },
+   "easi3r": {
+    "file": "pc/statue_easi3r.wasm",
+    "shown": 600000,
+    "total": 1396977,
+    "enc": "delta16"
+   },
+   "vggt4d": {
+    "file": "pc/statue_vggt4d.wasm",
+    "shown": 600000,
+    "total": 1975062,
+    "enc": "delta16"
+   }
+  },
+  "inputs": [
+   {
+    "img": "scenes/statue_00.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/statue_01.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/statue_02.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/statue_03.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/statue_04.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/statue_05.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/statue_06.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/statue_07.jpg",
+    "distractor": false
+   },
+   {
+    "img": "scenes/statue_08.jpg",
+    "distractor": true
+   },
+   {
+    "img": "scenes/statue_09.jpg",
+    "distractor": true
+   }
+  ],
+  "view": {
+   "target": [
+    0.0802,
+    0.0121,
+    -0.3425
+   ],
+   "pos": [
+    0.08020944759775972,
+    0.01205086584739501,
+    19.556018622272074
+   ],
+   "up": [
+    -0.573576436351046,
+    0.8191520442889918,
+    0
+   ],
+   "scale": 27.57961983323989
+  },
+  "align": {
+   "ours_to_da3_scale": 1.0248802230975744,
+   "median_resid_before": 0.1473080467143672,
+   "median_resid_after": 0.0721027066300866,
+   "vgtw_icp": {
+    "scale": 0.996863773691237,
+    "nn_median_before": 0.0005772286573866074,
+    "nn_median_after": 0.0005087106227472108
+   },
+   "easi3r_icp": {
+    "scale": 0.9860859133097314,
+    "nn_median_before": 0.007921063881960622,
+    "nn_median_after": 0.005071499553893028
+   },
+   "vggt4d_icp": {
+    "scale": 0.99887294025654,
+    "nn_median_before": 0.0019468992182221773,
+    "nn_median_after": 0.0007383077372605732
+   }
+  }
+ }
+]
